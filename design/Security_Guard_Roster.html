@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Guard Roster — NiwasMitr</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../user-management/UserManagement.html" onclick="if(window.history.length&gt;1){event.preventDefault();history.back();}" aria-label="Back" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Security Guards</h1>
+      </div>
+      <span class="font-label text-label-sm text-on-navy-bar" data-design-text-token="label-sm">5 Active</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Guard 1 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shadow-sm">
+        <header class="bg-society-slate text-on-society-slate px-gutter-lg py-gutter-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-on-society-slate" data-design-text-token="title-md">Rakesh Singh</h2>
+            <p class="font-label text-label-sm text-on-society-slate tabular-nums" data-design-text-token="label-sm">9870843210</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+        </header>
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface">
+            <span>from Eagle Security</span>
+            <span class="font-label text-label-sm text-success">Day Shift</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums">9883722490</span>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" onclick="alert(&#39;Edit Rakesh Singh (Preview)&#39;)" class="font-label text-label-sm text-primary">Edit</button>
+              <button type="button" onclick="alert(&#39;Remove Rakesh Singh (Preview)&#39;)" class="font-label text-label-sm text-error">Remove</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Guard 2 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shadow-sm">
+        <header class="bg-society-slate text-on-society-slate px-gutter-lg py-gutter-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-on-society-slate" data-design-text-token="title-md">Ravi Yadav</h2>
+            <p class="font-label text-label-sm text-on-society-slate tabular-nums" data-design-text-token="label-sm">9870663210</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+        </header>
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface">
+            <span>from Shield Force</span>
+            <span class="font-label text-label-sm text-secondary">Night Shift</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums">9780672349</span>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" onclick="alert(&#39;Edit Ravi Yadav (Preview)&#39;)" class="font-label text-label-sm text-primary">Edit</button>
+              <button type="button" onclick="alert(&#39;Remove Ravi Yadav (Preview)&#39;)" class="font-label text-label-sm text-error">Remove</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Guard 3 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shadow-sm">
+        <header class="bg-society-slate text-on-society-slate px-gutter-lg py-gutter-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-on-society-slate" data-design-text-token="title-md">Anand Kumar</h2>
+            <p class="font-label text-label-sm text-on-society-slate tabular-nums" data-design-text-token="label-sm">9870378214</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+        </header>
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface">
+            <span>Self-employed</span>
+            <span class="font-label text-label-sm text-success">Day Shift</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums">9800173456</span>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" onclick="alert(&#39;Edit Anand Kumar (Preview)&#39;)" class="font-label text-label-sm text-primary">Edit</button>
+              <button type="button" onclick="alert(&#39;Remove Anand Kumar (Preview)&#39;)" class="font-label text-label-sm text-error">Remove</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Guard 4 -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden shadow-sm">
+        <header class="bg-society-slate text-on-society-slate px-gutter-lg py-gutter-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-on-society-slate" data-design-text-token="title-md">Vijay Sharma</h2>
+            <p class="font-label text-label-sm text-on-society-slate tabular-nums" data-design-text-token="label-sm">9870369210</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+        </header>
+        <div class="p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface">
+            <span>from Eagle Security</span>
+            <span class="font-label text-label-sm text-secondary">Night Shift</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant tabular-nums">9860122496</span>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" onclick="alert(&#39;Edit Vijay Sharma (Preview)&#39;)" class="font-label text-label-sm text-primary">Edit</button>
+              <button type="button" onclick="alert(&#39;Remove Vijay Sharma (Preview)&#39;)" class="font-label text-label-sm text-error">Remove</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

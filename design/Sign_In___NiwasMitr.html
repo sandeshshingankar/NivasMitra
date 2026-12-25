@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="back-society" href="../find-society/FindSociety.html" onclick="clearSocietyContext()" aria-label="Back to society selection" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <span id="header-society-title" class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Society Sign In</span>
+      </div>
+      <a href="../find-society/FindSociety.html" onclick="clearSocietyContext()" class="font-label text-label-sm text-secondary-container hover:underline shrink-0">
+        <span data-design-text-token="label-sm">Change society</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Selected Society Branding Header -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center gap-gutter-md">
+          <img id="society-logo" src="https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg" alt="Selected society logo" class="w-14 h-14 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/sara_kasturi_logo.png">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <h1 id="society-full-name" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sara Kasturi Residential Society</h1>
+              <span id="society-demo-badge" hidden class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
+            </div>
+            <span id="society-area" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chakan, Pune</span>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Powered by NivasMitra</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" onsubmit="handleSignIn(event)" novalidate class="flex flex-col gap-gutter-md">
+        <div id="signin-error" hidden role="alert" class="rounded-md bg-error-container text-on-error-container p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+          <span id="signin-error-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+        </div>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Flat No. or Registered Mobile</span>
+          <input id="login-id" type="text" value="A-101" placeholder="e.g. A-101 or 9876543210" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </label>
+
+        <div class="w-full flex flex-col gap-gutter-xs">
+          <label for="login-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" value="demo1234" placeholder="Enter your password" autocomplete="current-password" class="w-full min-h-12 pl-gutter-lg pr-12 py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+            <button type="button" onclick="togglePassword()" aria-label="Show or hide password" class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center absolute right-1.5 text-on-surface-variant">
+              <span id="pw-eye-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a id="forgot-link" href="../forgot-password/ForgotPassword.html" class="font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Forgot Password?</span>
+          </a>
+          <a id="signup-link" href="../sign-up/SignUp.html" class="font-label text-label-md text-primary hover:underline">
+            <span data-design-text-token="label-md">Create Account</span>
+          </a>
+        </div>
+
+        <button id="signin-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-6 py-3 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-lg shadow-sm hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:opacity-90 transition-colors duration-state-change ease-state-change inline-flex items-center justify-center gap-gutter-sm">
+          <span id="signin-btn-label" data-design-text-token="label-lg">Sign In (Demo)</span>
+        </button>
+
+        <a id="signin-nav" hidden href="../owner-dashboard/OwnerDashboard.html">Continue</a>
+      </form>
+
+      <!-- Demo Preview Role Switcher (Stitch Prototype Only) -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Demo Test Accounts</span>
+          <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Preview Only</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          In the live app, role access comes from verified society membership. Pick a demo account below to inspect each dashboard:
+        </p>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" id="demo-resident" onclick="setDemoRole(&#39;resident&#39;, &#39;A-101&#39;)" class="min-h-11 px-2 py-2 rounded-md border border-primary bg-surface-container text-primary font-label text-label-sm">Resident</button>
+          <button type="button" id="demo-guard" onclick="setDemoRole(&#39;guard&#39;, &#39;GATE-01&#39;)" class="min-h-11 px-2 py-2 rounded-md border border-outline text-on-surface font-label text-label-sm">Security</button>
+          <button type="button" id="demo-admin" onclick="setDemoRole(&#39;admin&#39;, &#39;ADMIN-01&#39;)" class="min-h-11 px-2 py-2 rounded-md border border-outline text-on-surface font-label text-label-sm">Admin</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="f2c45c33021aeba5===../../images/sara_kasturi_logo.png|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg">
+    var currentSociety = 'sara-kasturi';
+    var currentDemoRole = 'resident';
+
+    var societies = {
+      'sara-kasturi': {
+        name: 'Sara Kasturi Residential Society',
+        area: 'Chakan, Pune · 392 Flats',
+        logo: 'https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg',
+        demo: false
+      },
+      'demo-green-valley': {
+        name: 'Green Valley Residency',
+        area: 'Hinjewadi, Pune · Sample Data',
+        logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo',
+        demo: true
+      },
+      'demo-skylark': {
+        name: 'Skylark Towers',
+        area: 'Baner, Pune · Sample Data',
+        logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo',
+        demo: true
+      }
+    };
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var soc = params.get('society');
+      if (!soc) {
+        try { soc = localStorage.getItem('nivasmitra_society'); } catch (e) {}
+      }
+      currentSociety = societies[soc] ? soc : 'sara-kasturi';
+      try { localStorage.setItem('nivasmitra_society', currentSociety); } catch (e) {}
+
+      var info = societies[currentSociety];
+      document.getElementById('society-full-name').textContent = info.name;
+      document.getElementById('society-area').textContent = info.area;
+      document.getElementById('society-logo').setAttribute('src', info.logo);
+      document.getElementById('society-demo-badge').hidden = !info.demo;
+
+      var q = '?society=' + encodeURIComponent(currentSociety);
+      document.getElementById('forgot-link').setAttribute('href', '../forgot-password/ForgotPassword.html' + q);
+      document.getElementById('signup-link').setAttribute('href', '../sign-up/SignUp.html' + q);
+    })();
+
+    function clearSocietyContext() {
+      try {
+        localStorage.removeItem('nivasmitra_society');
+        localStorage.removeItem('nivasmitra_role');
+      } catch (e) {}
+    }
+
+    function togglePassword() {
+      var pw = document.getElementById('login-password');
+      var icon = document.getElementById('pw-eye-icon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        pw.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function setDemoRole(role, defaultId) {
+      currentDemoRole = role;
+      document.getElementById('login-id').value = defaultId;
+      document.getElementById('login-password').value = 'demo1234';
+      ['resident', 'guard', 'admin'].forEach(function (r) {
+        var btn = document.getElementById('demo-' + r);
+        if (r === role) {
+          btn.className = 'min-h-11 px-2 py-2 rounded-md border border-primary bg-surface-container text-primary font-label text-label-sm';
+        } else {
+          btn.className = 'min-h-11 px-2 py-2 rounded-md border border-outline text-on-surface font-label text-label-sm';
+        }
+      });
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      var idVal = document.getElementById('login-id').value.trim();
+      var pwVal = document.getElementById('login-password').value;
+      var err = document.getElementById('signin-error');
+      var errText = document.getElementById('signin-error-text');
+      err.hidden = true;
+
+      if (!idVal) {
+        errText.textContent = 'Please enter your Flat No. or registered mobile number.';
+        err.hidden = false;
+        return;
+      }
+      if (!pwVal || pwVal.length < 4) {
+        errText.textContent = 'Password must be at least 4 characters.';
+        err.hidden = false;
+        return;
+      }
+
+      var btn = document.getElementById('signin-btn');
+      var label = document.getElementById('signin-btn-label');
+      btn.disabled = true;
+      label.textContent = 'Signing in...';
+
+      try {
+        localStorage.setItem('nivasmitra_society', currentSociety);
+        localStorage.setItem('nivasmitra_role', currentDemoRole);
+      } catch (ex) {}
+
+      var target = '../owner-dashboard/OwnerDashboard.html';
+      if (currentDemoRole === 'admin') {
+        target = '../admin-dashboard/AdminDashboard.html';
+      } else if (currentDemoRole === 'guard') {
+        target = '../guard-dashboard/GuardDashboard.html';
+      }
+
+      var navLink = document.getElementById('signin-nav');
+      navLink.setAttribute('href', target + '?society=' + encodeURIComponent(currentSociety) + '&role=' + encodeURIComponent(currentDemoRole));
+
+      setTimeout(function () {
+        btn.disabled = false;
+        label.textContent = 'Sign In (Demo)';
+        navLink.click();
+      }, 350);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Profile — A-101 — NiwasMitr</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../user-management/UserManagement.html" onclick="if(window.history.length&gt;1){event.preventDefault();history.back();}" aria-label="Back to flats directory" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Flat A-101 Profile</h1>
+      </div>
+      <span class="font-label text-label-sm text-on-navy-bar" data-design-text-token="label-sm">1st Floor</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Profile Header -->
+      <section class="flex flex-col items-center text-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwqVH0RPKeRsQoJE8aw8VgfjrMnR-PIlxMBW0K4GpdU5vdkhl9CqdyiuPTBh_lQ0XM_X9pmD6rrG85gyZS3FMOD4Npn3Hxqfw_n-jord5-o2iEpN0fZaQLnr1vl-IzU9PABQm4BtCkAy2sJlNgfZ07nWEbMsBh8fI2gX_b_-Oze9dW0MIHJN7cQlIip-soPdbZxDVOES2wRV-lZQCKg-js48l7hbqAF89Wr82g3-8MQnS21ouhXI2I6_E" alt="Sandesh Shingankar" class="w-24 h-24 rounded-full object-cover border-2 border-secondary shadow-sm" data-stitch-original-src="490140e07f33390a===../../images/resident_sandesh.png">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sandesh Shingankar</h2>
+        <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified_user</span>
+          <span>Owner</span>
+        </span>
+      </section>
+
+      <!-- Detail Rows matching Page 2 -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm text-on-surface">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">call</span>
+            <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">9876543210</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-variant">Floor: 1st</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm text-on-surface">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">directions_car</span>
+            <span class="font-title text-title-md" data-design-text-token="title-md">Vehicles</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant pl-8" data-design-text-token="body-md">2 (1 Two-wheeler, 1 Four-wheeler)</p>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning" aria-hidden="true">pets</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Pets</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1 Dog</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">groups</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Family Members</span>
+          </div>
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">4</span>
+        </div>
+
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">home</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Occupancy</span>
+          </div>
+          <span class="font-label text-label-md text-success" data-design-text-token="label-md">Owner Occupied</span>
+        </div>
+
+        <a href="../my-maintenance/MyMaintenance.html" class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between hover:bg-surface-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-success" aria-hidden="true">payments</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Maintenance</span>
+          </div>
+          <span class="font-label text-label-md text-success" data-design-text-token="label-md">Paid (March 2026)</span>
+        </a>
+
+        <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-error" aria-hidden="true">emergency</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Emergency Contact</span>
+          </div>
+          <span class="font-body text-body-md text-on-surface-variant tabular-nums">98456XXXXX</span>
+        </div>
+      </section>
+
+      <!-- Bottom Actions -->
+      <div class="mt-auto grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+        <button type="button" onclick="alert(&#39;Edit Resident Profile (Preview)&#39;)" class="min-h-12 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+          <span>Edit</span>
+        </button>
+        <button type="button" onclick="alert(&#39;Calling 9876543210 (Preview)&#39;)" class="min-h-12 rounded-md bg-secondary text-on-secondary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:opacity-90">
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          <span>Call</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

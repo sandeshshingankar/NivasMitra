@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Dashboard — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="change-society-top" href="../find-society/FindSociety.html" onclick="clearSocietyContext()" class="px-2.5 py-1.5 rounded-md bg-secondary text-on-secondary font-label text-label-sm inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Change society</span>
+        </a>
+        <span class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Resident</span>
+      </div>
+      <a id="notif-link" href="../notices/Notices.html" aria-label="Society Notices" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center relative">
+        <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">notifications</span>
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="w-2.5 h-2.5 rounded-full bg-error absolute top-1.5 right-1.5"></span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Resident Profile Banner -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome, Mr. Sandesh</h1>
+          <p class="font-title text-title-md text-secondary tabular-nums" data-design-text-token="title-md">Flat No. A 101 · Demo Resident</p>
+          <span id="society-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sara Kasturi Residential Society</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwqVH0RPKeRsQoJE8aw8VgfjrMnR-PIlxMBW0K4GpdU5vdkhl9CqdyiuPTBh_lQ0XM_X9pmD6rrG85gyZS3FMOD4Npn3Hxqfw_n-jord5-o2iEpN0fZaQLnr1vl-IzU9PABQm4BtCkAy2sJlNgfZ07nWEbMsBh8fI2gX_b_-Oze9dW0MIHJN7cQlIip-soPdbZxDVOES2wRV-lZQCKg-js48l7hbqAF89Wr82g3-8MQnS21ouhXI2I6_E" alt="Mr. Sandesh profile photo" class="w-20 h-24 rounded-md object-cover border border-outline-variant shrink-0" data-stitch-original-src="490140e07f33390a===../../images/resident_sandesh.png">
+      </section>
+
+      <!-- Most Frequent Action: Maintenance Due -->
+      <a id="primary-maint-cta" href="../my-maintenance/MyMaintenance.html" class="rounded-lg bg-primary-cta text-on-primary-cta p-gutter-lg flex items-center justify-between gap-gutter-md shadow-sm hover:bg-primary transition-colors duration-state-change">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">receipt_long</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md" data-design-text-token="title-md">My Maintenance</span>
+            <span class="font-body text-body-md text-secondary-container tabular-nums" data-design-text-token="body-md">1 Bill Overdue · ₹ 2,000</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <!-- Resident Modules Menu -->
+      <nav aria-label="Resident services" class="flex flex-col gap-gutter-md">
+        <a id="link-visitors" href="../my-visitors/MyVisitors.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">assignment</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">My Visitors</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-complaints" href="../complaints/Complaints.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">feedback</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Complaints</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-booking" href="../amenity-booking/AmenityBooking.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">calendar_month</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Amenity Booking</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-notices" href="../notices/Notices.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">campaign</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Notices</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-emergency" href="../emergency-contacts/EmergencyContacts.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">call</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Emergency Contacts</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-fines" href="../fine-management/FineManagement.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">gavel</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">My Fines</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+      </nav>
+    </main>
+
+    <!-- Floating AI Assistant Bot -->
+    <a id="ai-link" href="../ai-assistant/AiAssistant.html" aria-label="Open NivasMitra Assistant" class="fixed bottom-20 right-4 z-30 w-14 h-14 rounded-full bg-surface border border-outline-variant shadow-lg flex items-center justify-center p-1 hover:scale-105 transition-transform duration-state-change">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGSwu3ZBZxFd3vofQ78a2T0bedDlFzBOh0LDp5fgWJ1-6kIZWV4sfgAdVxGaHcK1CC8zlEhiBkzgrPA9zhbfhpgNmKKnNd5-mP7hml_UOZuHnmiiEeXnE-ce20Rnq7vg9hbzC9epGPzdM9iYUj9urplzS2o73htImarMOHNV1Bx504487ZduBwo8QZfsruJe8Y37zRCOqUe-QxutvXkXHWzP4AmiejXxCdSWNCV_OuUrNO3wm_rXdN" alt="NivasMitra AI Assistant" class="w-10 h-10 object-contain" data-stitch-original-src="b4d8ccc0c0e0fc38===../../images/assistant_bot.png">
+    </a>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around z-30">
+      <a id="nav-home" href="../owner-dashboard/OwnerDashboard.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md bg-surface-container text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a id="nav-visitors" href="../my-visitors/MyVisitors.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Visitors</span>
+      </a>
+      <a id="nav-maint" href="../my-maintenance/MyMaintenance.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+      </a>
+      <a id="nav-notices" href="../notices/Notices.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Notices</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function clearSocietyContext() {
+      try {
+        localStorage.removeItem('nivasmitra_society');
+        localStorage.removeItem('nivasmitra_role');
+      } catch (e) {}
+    }
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var society = params.get('society');
+      var role = params.get('role') || 'resident';
+      try {
+        society = society || localStorage.getItem('nivasmitra_society');
+        localStorage.setItem('nivasmitra_role', role);
+      } catch (e) {}
+      society = society || 'sara-kasturi';
+
+      var names = {
+        'sara-kasturi': 'Sara Kasturi Residential Society, Chakan',
+        'demo-green-valley': 'Demo — Green Valley Residency, Hinjewadi',
+        'demo-skylark': 'Demo — Skylark Towers, Baner'
+      };
+      document.getElementById('society-subtitle').textContent = names[society] || names['sara-kasturi'];
+
+      var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
+      ['notif-link', 'primary-maint-cta', 'link-visitors', 'link-complaints', 'link-booking', 'link-notices', 'link-emergency', 'link-fines', 'ai-link', 'nav-home', 'nav-visitors', 'nav-maint', 'nav-notices'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('href', el.getAttribute('href').split('?')[0] + q);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "NivasMitra",
+  "description": "Housing society operations app for visitor entry, maintenance bills, resident directory, guard roster, notices, and an AI society assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

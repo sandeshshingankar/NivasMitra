@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="back-signin" href="../sign-in/SignIn.html" aria-label="Back to sign in" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Create Account</h1>
+      </div>
+      <a href="../find-society/FindSociety.html" onclick="try{localStorage.removeItem(&#39;nivasmitra_society&#39;);localStorage.removeItem(&#39;nivasmitra_role&#39;);}catch(e){}" class="font-label text-label-sm text-secondary-container hover:underline shrink-0">
+        <span data-design-text-token="label-sm">Change society</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Society Context -->
+      <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <img id="society-logo" src="https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg" alt="Society logo" class="w-12 h-12 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/sara_kasturi_logo.png">
+        <div class="flex flex-col">
+          <span id="society-name" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sara Kasturi Residential Society</span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Powered by NivasMitra</span>
+        </div>
+      </div>
+
+      <form onsubmit="handleSignUp(event)" novalidate class="flex flex-col gap-gutter-md">
+        <div id="signup-error" hidden class="rounded-md bg-error-container text-on-error-container p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+          <span id="signup-error-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+        </div>
+
+        <div id="signup-banner" hidden class="rounded-md bg-success-container text-on-success-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Demo request recorded. Admin verifies flat membership.</span>
+          <a id="banner-signin" href="../sign-in/SignIn.html" class="font-label text-label-sm underline shrink-0">Sign In</a>
+        </div>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+          <input id="su-name" type="text" required placeholder="Mr. Sandesh Shingankar" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Flat No.</span>
+          <input id="su-flat" type="text" required placeholder="A 101" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email or Mobile</span>
+          <input id="su-contact" type="text" required placeholder="name@mail.com or 9876543210" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </label>
+
+        <div class="w-full flex flex-col gap-gutter-xs">
+          <label for="su-pw" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+          <div class="relative flex items-center">
+            <input id="su-pw" type="password" required placeholder="Create password" class="w-full min-h-12 pl-gutter-lg pr-12 py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+            <button type="button" onclick="togglePw(&#39;su-pw&#39;, &#39;su-eye-1&#39;)" aria-label="Show or hide password" class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center absolute right-1.5 text-on-surface-variant">
+              <span id="su-eye-1" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-gutter-xs">
+          <label for="su-pw2" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Confirm Password</label>
+          <input id="su-pw2" type="password" required placeholder="Re-enter password" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-12 mt-gutter-xs px-6 py-3 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-lg shadow-sm hover:bg-primary inline-flex items-center justify-center">
+          <span data-design-text-token="label-lg">Request Account (Demo)</span>
+        </button>
+
+        <p class="text-center font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Already registered? <a id="footer-signin" href="../sign-in/SignIn.html" class="font-label text-label-md text-primary hover:underline">Sign In</a>
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="f2c45c33021aeba5===../../images/sara_kasturi_logo.png|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg">
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var society = params.get('society');
+      if (!society) {
+        try { society = localStorage.getItem('nivasmitra_society'); } catch (e) {}
+      }
+      society = society || 'sara-kasturi';
+      var map = {
+        'sara-kasturi': { name: 'Sara Kasturi Residential Society', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg' },
+        'demo-green-valley': { name: 'Demo — Green Valley Residency', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo' },
+        'demo-skylark': { name: 'Demo — Skylark Towers', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo' }
+      };
+      var info = map[society] || map['sara-kasturi'];
+      document.getElementById('society-name').textContent = info.name;
+      document.getElementById('society-logo').setAttribute('src', info.logo);
+      var q = '?society=' + encodeURIComponent(society);
+      document.getElementById('back-signin').setAttribute('href', '../sign-in/SignIn.html' + q);
+      document.getElementById('banner-signin').setAttribute('href', '../sign-in/SignIn.html' + q);
+      document.getElementById('footer-signin').setAttribute('href', '../sign-in/SignIn.html' + q);
+    })();
+
+    function togglePw(id, iconId) {
+      var el = document.getElementById(id);
+      var ic = document.getElementById(iconId);
+      el.type = el.type === 'password' ? 'text' : 'password';
+      ic.textContent = el.type === 'password' ? 'visibility' : 'visibility_off';
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      var name = document.getElementById('su-name').value.trim();
+      var flat = document.getElementById('su-flat').value.trim();
+      var pw1 = document.getElementById('su-pw').value;
+      var pw2 = document.getElementById('su-pw2').value;
+      var err = document.getElementById('signup-error');
+      var errText = document.getElementById('signup-error-text');
+      err.hidden = true;
+      document.getElementById('signup-banner').hidden = true;
+
+      if (!name || !flat) {
+        errText.textContent = 'Please enter your full name and flat number.';
+        err.hidden = false;
+        return;
+      }
+      if (!pw1 || pw1 !== pw2) {
+        errText.textContent = 'Passwords do not match.';
+        err.hidden = false;
+        return;
+      }
+      document.getElementById('signup-banner').hidden = false;
+    }
+  </script>
+
+
+</body></html>

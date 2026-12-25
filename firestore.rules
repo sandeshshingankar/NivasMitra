@@ -1,0 +1,282 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.societyId is string && data.societyId.size() >= 1 && data.societyId.size() <= 80 &&
+        data.activeRole in ['resident', 'guard', 'admin'] &&
+        data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        (!('seeded' in data) || data.seeded is bool) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVisitorEntry(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 60 &&
+        data.purpose is string && data.purpose.size() >= 1 && data.purpose.size() <= 160 &&
+        data.status in ['PENDING', 'PREAPPROVED', 'APPROVED', 'DENIED', 'IN', 'OUT'] &&
+        (!('vehicleNo' in data) || (data.vehicleNo is string && data.vehicleNo.size() <= 40)) &&
+        (!('category' in data) || (data.category is string && data.category.size() <= 60)) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 400)) &&
+        (!('timeIn' in data) || (data.timeIn is string && data.timeIn.size() <= 40)) &&
+        (!('timeOut' in data) || (data.timeOut is string && data.timeOut.size() <= 40)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMaintenanceBill(data) {
+      return data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        data.monthLabel is string && data.monthLabel.size() >= 1 && data.monthLabel.size() <= 60 &&
+        data.dueDate is string && data.dueDate.size() >= 1 && data.dueDate.size() <= 40 &&
+        data.amount is int && data.amount >= 0 && data.amount <= 1000000 &&
+        data.fine is int && data.fine >= 0 && data.fine <= 500000 &&
+        data.status in ['OVERDUE', 'PENDING', 'PAID'] &&
+        (!('receiptNo' in data) || (data.receiptNo is string && data.receiptNo.size() <= 60)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidResidentFlat(data) {
+      return data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 30 &&
+        data.floor is string && data.floor.size() >= 1 && data.floor.size() <= 40 &&
+        data.occupancy is string && data.occupancy.size() >= 1 && data.occupancy.size() <= 60 &&
+        (!('vehiclesSummary' in data) || (data.vehiclesSummary is string && data.vehiclesSummary.size() <= 160)) &&
+        (!('vehicleNumbers' in data) || (data.vehicleNumbers is string && data.vehicleNumbers.size() <= 200)) &&
+        (!('pets' in data) || (data.pets is string && data.pets.size() <= 80)) &&
+        (!('familyMembers' in data) || (data.familyMembers is int && data.familyMembers >= 0 && data.familyMembers <= 50)) &&
+        (!('maintenanceStatus' in data) || (data.maintenanceStatus is string && data.maintenanceStatus.size() <= 80)) &&
+        (!('emergencyContact' in data) || (data.emergencyContact is string && data.emergencyContact.size() <= 40)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSecurityGuard(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 30 &&
+        data.agency is string && data.agency.size() >= 1 && data.agency.size() <= 120 &&
+        data.shift in ['Day Shift', 'Night Shift'] &&
+        data.status in ['ACTIVE', 'OFF_DUTY'] &&
+        (!('altPhone' in data) || (data.altPhone is string && data.altPhone.size() <= 30)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocietyNotice(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 2000 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+        data.pinned is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidComplaintItem(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 2000 &&
+        data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAmenityBooking(data) {
+      return data.amenity is string && data.amenity.size() >= 1 && data.amenity.size() <= 100 &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 60 &&
+        data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 80 &&
+        data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        data.status in ['PENDING', 'APPROVED', 'REJECTED'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFineRecord(data) {
+      return data.flatNo is string && data.flatNo.size() >= 1 && data.flatNo.size() <= 40 &&
+        data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 240 &&
+        data.amount is int && data.amount >= 0 && data.amount <= 500000 &&
+        data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 40 &&
+        data.status in ['UNPAID', 'PAID'] &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChatMessage(data) {
+      return data.sender in ['user', 'model'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 8000 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'societyId', 'activeRole', 'flatNo', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'societyId', 'activeRole', 'flatNo', 'phone', 'seeded', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming(), userId);
+      allow update: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'societyId', 'activeRole', 'flatNo', 'phone', 'seeded', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /visitors/{visitorId} {
+        allow get: if isValidId(visitorId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(visitorId) && isOwner(userId) &&
+          incoming().keys().hasAll(['name', 'flatNo', 'purpose', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['name', 'flatNo', 'vehicleNo', 'purpose', 'category', 'phone', 'notes', 'status', 'timeIn', 'timeOut', 'createdAt', 'updatedAt']) &&
+          isValidVisitorEntry(incoming());
+        allow update: if isValidId(visitorId) && isOwner(userId) &&
+          isValidVisitorEntry(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'flatNo', 'vehicleNo', 'purpose', 'category', 'phone', 'notes', 'status', 'timeIn', 'timeOut', 'updatedAt']);
+        allow delete: if isValidId(visitorId) && isOwner(userId);
+      }
+
+      match /bills/{billId} {
+        allow get: if isValidId(billId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(billId) && isOwner(userId) &&
+          incoming().keys().hasAll(['flatNo', 'monthLabel', 'dueDate', 'amount', 'fine', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['flatNo', 'monthLabel', 'dueDate', 'amount', 'fine', 'status', 'receiptNo', 'createdAt', 'updatedAt']) &&
+          isValidMaintenanceBill(incoming());
+        allow update: if isValidId(billId) && isOwner(userId) &&
+          isValidMaintenanceBill(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'receiptNo', 'fine', 'updatedAt']);
+        allow delete: if isValidId(billId) && isOwner(userId);
+      }
+
+      match /residents/{residentId} {
+        allow get: if isValidId(residentId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(residentId) && isOwner(userId) &&
+          incoming().keys().hasAll(['flatNo', 'ownerName', 'phone', 'floor', 'occupancy', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['flatNo', 'ownerName', 'phone', 'floor', 'vehiclesSummary', 'vehicleNumbers', 'pets', 'familyMembers', 'occupancy', 'maintenanceStatus', 'emergencyContact', 'createdAt', 'updatedAt']) &&
+          isValidResidentFlat(incoming());
+        allow update: if isValidId(residentId) && isOwner(userId) &&
+          isValidResidentFlat(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['flatNo', 'ownerName', 'phone', 'floor', 'vehiclesSummary', 'vehicleNumbers', 'pets', 'familyMembers', 'occupancy', 'maintenanceStatus', 'emergencyContact', 'updatedAt']);
+        allow delete: if isValidId(residentId) && isOwner(userId);
+      }
+
+      match /guards/{guardId} {
+        allow get: if isValidId(guardId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(guardId) && isOwner(userId) &&
+          incoming().keys().hasAll(['name', 'phone', 'agency', 'shift', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['name', 'phone', 'agency', 'altPhone', 'shift', 'status', 'createdAt', 'updatedAt']) &&
+          isValidSecurityGuard(incoming());
+        allow update: if isValidId(guardId) && isOwner(userId) &&
+          isValidSecurityGuard(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'agency', 'altPhone', 'shift', 'status', 'updatedAt']);
+        allow delete: if isValidId(guardId) && isOwner(userId);
+      }
+
+      match /notices/{noticeId} {
+        allow get: if isValidId(noticeId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(noticeId) && isOwner(userId) &&
+          incoming().keys().hasAll(['title', 'body', 'category', 'dateLabel', 'pinned', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['title', 'body', 'category', 'dateLabel', 'pinned', 'createdAt', 'updatedAt']) &&
+          isValidSocietyNotice(incoming());
+        allow update: if isValidId(noticeId) && isOwner(userId) &&
+          isValidSocietyNotice(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'category', 'dateLabel', 'pinned', 'updatedAt']);
+        allow delete: if isValidId(noticeId) && isOwner(userId);
+      }
+
+      match /complaints/{complaintId} {
+        allow get: if isValidId(complaintId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(complaintId) && isOwner(userId) &&
+          incoming().keys().hasAll(['title', 'description', 'flatNo', 'category', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['title', 'description', 'flatNo', 'category', 'status', 'createdAt', 'updatedAt']) &&
+          isValidComplaintItem(incoming());
+        allow update: if isValidId(complaintId) && isOwner(userId) &&
+          isValidComplaintItem(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'flatNo', 'category', 'status', 'updatedAt']);
+        allow delete: if isValidId(complaintId) && isOwner(userId);
+      }
+
+      match /bookings/{bookingId} {
+        allow get: if isValidId(bookingId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(bookingId) && isOwner(userId) &&
+          incoming().keys().hasAll(['amenity', 'dateLabel', 'timeSlot', 'flatNo', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['amenity', 'dateLabel', 'timeSlot', 'flatNo', 'status', 'createdAt', 'updatedAt']) &&
+          isValidAmenityBooking(incoming());
+        allow update: if isValidId(bookingId) && isOwner(userId) &&
+          isValidAmenityBooking(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['amenity', 'dateLabel', 'timeSlot', 'flatNo', 'status', 'updatedAt']);
+        allow delete: if isValidId(bookingId) && isOwner(userId);
+      }
+
+      match /fines/{fineId} {
+        allow get: if isValidId(fineId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(fineId) && isOwner(userId) &&
+          incoming().keys().hasAll(['flatNo', 'reason', 'amount', 'dateLabel', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['flatNo', 'reason', 'amount', 'dateLabel', 'status', 'createdAt', 'updatedAt']) &&
+          isValidFineRecord(incoming());
+        allow update: if isValidId(fineId) && isOwner(userId) &&
+          isValidFineRecord(incoming()) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['flatNo', 'reason', 'amount', 'dateLabel', 'status', 'updatedAt']);
+        allow delete: if isValidId(fineId) && isOwner(userId);
+      }
+
+      match /chatMessages/{messageId} {
+        allow get: if isValidId(messageId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isValidId(messageId) && isOwner(userId) &&
+          incoming().keys().hasAll(['sender', 'text', 'createdAt']) &&
+          incoming().keys().hasOnly(['sender', 'text', 'createdAt']) &&
+          isValidChatMessage(incoming());
+        allow delete: if isValidId(messageId) && isOwner(userId);
+      }
+    }
+  }
+}

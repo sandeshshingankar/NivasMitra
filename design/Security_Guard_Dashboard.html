@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Guard Dashboard — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../find-society/FindSociety.html" onclick="clearSocietyContext()" class="px-2.5 py-1.5 rounded-md bg-secondary text-on-secondary font-label text-label-sm inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Change society</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Security</h1>
+      </div>
+      <span class="font-label text-label-sm text-secondary-container" data-design-text-token="label-sm">Main Gate</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Society Banner -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center gap-gutter-md">
+          <img id="society-logo" src="https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg" alt="Society logo" class="w-12 h-12 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/sara_kasturi_logo.png">
+          <div class="flex flex-col">
+            <span id="society-name" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sara Kasturi Society</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Demo Guard · Main Gate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Most Frequent Action: New Visitor -->
+      <a id="primary-new-visitor" href="../new-visitor-entry/NewVisitorEntry.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-primary-cta text-on-primary-cta font-label text-label-lg shadow-sm hover:bg-primary flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">person_add</span>
+          <div class="flex flex-col text-left">
+            <span class="font-title text-title-md" data-design-text-token="title-md">New Visitor Entry</span>
+            <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Log guest, delivery, or cab at gate</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <!-- Guard Action Menu -->
+      <nav aria-label="Security guard tools" class="flex flex-col gap-gutter-md">
+        <a id="link-logs" href="../entry-logs/EntryLogs.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">assignment</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Entry / Exit Logs</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-notices" href="../notices/Notices.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">campaign</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Notices</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-emergency" href="../emergency-contacts/EmergencyContacts.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">call</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Emergency Contacts</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a id="link-roster" href="../guard-roster/GuardRoster.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-society-slate text-on-society-slate hover:bg-secondary-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-society-slate" aria-hidden="true">badge</span>
+            <span class="font-title text-title-lg text-on-society-slate" data-design-text-token="title-lg">Guard Roster</span>
+          </div>
+          <span class="material-symbols-outlined text-on-society-slate" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Needs Confirmation item (not linked to an unrelated screen) -->
+        <div class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-2xl text-on-surface-variant" aria-hidden="true">videocam</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Security Cameras</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Needs confirmation</span>
+        </div>
+      </nav>
+    </main>
+
+    <!-- Floating AI Assistant Bot -->
+    <a id="ai-link" href="../ai-assistant/AiAssistant.html" aria-label="Open NivasMitra Assistant" class="fixed bottom-20 right-4 z-30 w-14 h-14 rounded-full bg-surface border border-outline-variant shadow-lg flex items-center justify-center p-1 hover:scale-105 transition-transform duration-state-change">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGSwu3ZBZxFd3vofQ78a2T0bedDlFzBOh0LDp5fgWJ1-6kIZWV4sfgAdVxGaHcK1CC8zlEhiBkzgrPA9zhbfhpgNmKKnNd5-mP7hml_UOZuHnmiiEeXnE-ce20Rnq7vg9hbzC9epGPzdM9iYUj9urplzS2o73htImarMOHNV1Bx504487ZduBwo8QZfsruJe8Y37zRCOqUe-QxutvXkXHWzP4AmiejXxCdSWNCV_OuUrNO3wm_rXdN" alt="NivasMitra AI Assistant" class="w-10 h-10 object-contain" data-stitch-original-src="b4d8ccc0c0e0fc38===../../images/assistant_bot.png">
+    </a>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around z-30">
+      <a id="nav-home" href="../guard-dashboard/GuardDashboard.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md bg-surface-container text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a id="nav-new" href="../new-visitor-entry/NewVisitorEntry.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">New Visitor</span>
+      </a>
+      <a id="nav-logs" href="../entry-logs/EntryLogs.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+      </a>
+      <a id="nav-notices" href="../notices/Notices.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Notices</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="f2c45c33021aeba5===../../images/sara_kasturi_logo.png|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg|||ba12166dc86836f5===../../images/nivasmitra_logo.jpg">
+    function clearSocietyContext() {
+      try {
+        localStorage.removeItem('nivasmitra_society');
+        localStorage.removeItem('nivasmitra_role');
+      } catch (e) {}
+    }
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var society = params.get('society');
+      var role = params.get('role') || 'guard';
+      try {
+        society = society || localStorage.getItem('nivasmitra_society');
+        localStorage.setItem('nivasmitra_role', role);
+      } catch (e) {}
+      society = society || 'sara-kasturi';
+
+      var map = {
+        'sara-kasturi': { name: 'Sara Kasturi Residential Society', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg' },
+        'demo-green-valley': { name: 'Demo — Green Valley Residency', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo' },
+        'demo-skylark': { name: 'Demo — Skylark Towers', logo: 'https://lh3.googleusercontent.com/aida/ALJJyrA352nsNd6RjB0Ypt46La4x8olTw3JU1_hjerQbHYX2WWr5AbVG1tzz6J6MdD-hGlACQki2xGMWHEwccSesjTUQtRvDxJAOUCWmKCsVi89FjeuttqBDUsr2Iu2nA5GkzF5dqeaEYaPXVvEShVPbwlk9vmyI3hNgOinHFc1vvri5-rxAwUn0fA-VL1o2ZZ48KkjBwZHDXpEO2rDEbfCjVZANG6zWB_644MOhHYMmaL0Jh-urf0QkhyLRoEo' }
+      };
+      var info = map[society] || map['sara-kasturi'];
+      document.getElementById('society-name').textContent = info.name;
+      document.getElementById('society-logo').setAttribute('src', info.logo);
+
+      var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
+      ['primary-new-visitor', 'link-logs', 'link-notices', 'link-emergency', 'link-roster', 'ai-link', 'nav-home', 'nav-new', 'nav-logs', 'nav-notices'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('href', el.getAttribute('href').split('?')[0] + q);
+      });
+    })();
+  </script>
+
+
+</body></html>

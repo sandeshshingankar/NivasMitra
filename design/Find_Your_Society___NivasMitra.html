@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Society — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../welcome/Welcome.html" aria-label="Back to Welcome" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">Find your society</h1>
+      </div>
+      <span class="font-label text-label-sm text-secondary-container" data-design-text-token="label-sm">NivasMitra</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Search Input -->
+      <section class="flex flex-col gap-gutter-xs">
+        <label for="society-search" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search by society name or area</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="society-search" type="search" oninput="filterSocieties()" placeholder="e.g. Sara Kasturi or Chakan" class="w-full min-h-12 pl-11 pr-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+        </div>
+      </section>
+
+      <!-- Societies List -->
+      <section aria-label="Available societies" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Select your housing society</h2>
+          <span id="society-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 societies</span>
+        </div>
+
+        <div id="society-list" class="flex flex-col gap-gutter-md">
+          <!-- Sara Kasturi (Active Society) -->
+          <a href="../sign-in/SignIn.html?society=sara-kasturi" onclick="selectSociety(&#39;sara-kasturi&#39;)" data-society-item="sara kasturi residential society chakan pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg" alt="Sara Kasturi logo" class="w-12 h-12 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/sara_kasturi_logo.png">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sara Kasturi Residential Society</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chakan, Pune · 392 Flats</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Demo Society 1 -->
+          <a href="../sign-in/SignIn.html?society=demo-green-valley" onclick="selectSociety(&#39;demo-green-valley&#39;)" data-society-item="demo green valley residency hinjewadi pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Green Valley Residency</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hinjewadi, Pune · Sample Data</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Demo Society 2 -->
+          <a href="../sign-in/SignIn.html?society=demo-skylark" onclick="selectSociety(&#39;demo-skylark&#39;)" data-society-item="demo skylark towers baner pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" aria-hidden="true">domain</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Skylark Towers</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Baner, Pune · Sample Data</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-search" hidden class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-on-surface-variant text-3xl" aria-hidden="true">search_off</span>
+          <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No matching society found</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Try searching “Sara Kasturi” or “Chakan”.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function selectSociety(slug) {
+      try {
+        localStorage.setItem('nivasmitra_society', slug);
+        localStorage.removeItem('nivasmitra_role');
+      } catch (e) {}
+    }
+
+    function filterSocieties() {
+      const q = document.getElementById('society-search').value.trim().toLowerCase();
+      const items = document.querySelectorAll('[data-society-item]');
+      let visible = 0;
+      items.forEach(function (el) {
+        const match = !q || el.getAttribute('data-society-item').includes(q);
+        el.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById('society-count').textContent = visible + (visible === 1 ? ' society' : ' societies');
+      document.getElementById('empty-search').hidden = visible > 0;
+    }
+  </script>
+
+
+</body></html>

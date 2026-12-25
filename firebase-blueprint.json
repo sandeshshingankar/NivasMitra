@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user society context and role preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "societyId": { "type": "string" },
+        "activeRole": { "type": "string", "enum": ["resident", "guard", "admin"] },
+        "flatNo": { "type": "string" },
+        "phone": { "type": "string" },
+        "seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "societyId", "activeRole", "flatNo", "createdAt", "updatedAt"]
+    },
+    "VisitorEntry": {
+      "title": "VisitorEntry",
+      "description": "Visitor entry log, pre-approval pass, or pending gate request",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "flatNo": { "type": "string" },
+        "vehicleNo": { "type": "string" },
+        "purpose": { "type": "string" },
+        "category": { "type": "string" },
+        "phone": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PREAPPROVED", "APPROVED", "DENIED", "IN", "OUT"] },
+        "timeIn": { "type": "string" },
+        "timeOut": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "flatNo", "purpose", "status", "createdAt", "updatedAt"]
+    },
+    "MaintenanceBill": {
+      "title": "MaintenanceBill",
+      "description": "Monthly society maintenance bill and receipt state",
+      "type": "object",
+      "properties": {
+        "flatNo": { "type": "string" },
+        "monthLabel": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "amount": { "type": "integer" },
+        "fine": { "type": "integer" },
+        "status": { "type": "string", "enum": ["OVERDUE", "PENDING", "PAID"] },
+        "receiptNo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flatNo", "monthLabel", "dueDate", "amount", "fine", "status", "createdAt", "updatedAt"]
+    },
+    "ResidentFlat": {
+      "title": "ResidentFlat",
+      "description": "Flat directory entry and resident profile details",
+      "type": "object",
+      "properties": {
+        "flatNo": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "floor": { "type": "string" },
+        "vehiclesSummary": { "type": "string" },
+        "vehicleNumbers": { "type": "string" },
+        "pets": { "type": "string" },
+        "familyMembers": { "type": "integer" },
+        "occupancy": { "type": "string" },
+        "maintenanceStatus": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flatNo", "ownerName", "phone", "floor", "occupancy", "createdAt", "updatedAt"]
+    },
+    "SecurityGuard": {
+      "title": "SecurityGuard",
+      "description": "Security guard roster entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "agency": { "type": "string" },
+        "altPhone": { "type": "string" },
+        "shift": { "type": "string", "enum": ["Day Shift", "Night Shift"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "OFF_DUTY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "agency", "shift", "status", "createdAt", "updatedAt"]
+    },
+    "SocietyNotice": {
+      "title": "SocietyNotice",
+      "description": "Society announcement or circular",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "dateLabel", "pinned", "createdAt", "updatedAt"]
+    },
+    "ComplaintItem": {
+      "title": "ComplaintItem",
+      "description": "Resident maintenance or security complaint",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "flatNo": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "flatNo", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AmenityBooking": {
+      "title": "AmenityBooking",
+      "description": "Clubhouse or amenity reservation request",
+      "type": "object",
+      "properties": {
+        "amenity": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "flatNo": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amenity", "dateLabel", "timeSlot", "flatNo", "status", "createdAt", "updatedAt"]
+    },
+    "FineRecord": {
+      "title": "FineRecord",
+      "description": "Society rule fine or penalty record",
+      "type": "object",
+      "properties": {
+        "flatNo": { "type": "string" },
+        "reason": { "type": "string" },
+        "amount": { "type": "integer" },
+        "dateLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["UNPAID", "PAID"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["flatNo", "reason", "amount", "dateLabel", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "NivasMitra AI Assistant conversation message",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sender", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Authenticated user society settings and active role"
+    },
+    "/users/{userId}/visitors/{visitorId}": {
+      "schema": "VisitorEntry",
+      "description": "Visitor entries, pending gate requests, and pre-approvals"
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": "MaintenanceBill",
+      "description": "Maintenance billing records and receipts"
+    },
+    "/users/{userId}/residents/{residentId}": {
+      "schema": "ResidentFlat",
+      "description": "Society flat directory and resident details"
+    },
+    "/users/{userId}/guards/{guardId}": {
+      "schema": "SecurityGuard",
+      "description": "Security guard roster records"
+    },
+    "/users/{userId}/notices/{noticeId}": {
+      "schema": "SocietyNotice",
+      "description": "Society notices and announcements"
+    },
+    "/users/{userId}/complaints/{complaintId}": {
+      "schema": "ComplaintItem",
+      "description": "Resident complaints and resolutions"
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": "AmenityBooking",
+      "description": "Amenity booking requests"
+    },
+    "/users/{userId}/fines/{fineId}": {
+      "schema": "FineRecord",
+      "description": "Society fines and penalties"
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "NivasMitra AI Assistant messages"
+    }
+  }
+}

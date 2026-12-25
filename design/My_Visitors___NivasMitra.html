@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Visitors — NivasMitra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="174015b835611db5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0600BA',
+        'on-primary': '#FFFFFF',
+        'primary-cta': '#0D00FD',
+        'on-primary-cta': '#FFFFFF',
+        'primary-container': '#E8EDFF',
+        'on-primary-container': '#151C28',
+        'society-slate': '#6D8AC0',
+        'on-society-slate': '#151C28',
+        'navy-bar': '#1F2532',
+        'on-navy-bar': '#FFFFFF',
+        'secondary': '#415E92',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#A7C4FE',
+        'on-secondary-container': '#151C28',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F1F3FF',
+        'surface-container': '#E8EDFF',
+        'surface-container-high': '#DDE2F4',
+        'input-surface': '#D9D9D9',
+        'on-input-surface': '#151C28',
+        'on-surface': '#151C28',
+        'on-surface-variant': '#454557',
+        'outline': '#757589',
+        'outline-variant': '#C5C4DB',
+        'error': '#BD1215',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'warning': '#944B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDCC5',
+        'on-warning-container': '#301400',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4DF',
+        'on-success-container': '#0B3B1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24">
+    <!-- Top App Bar -->
+    <header class="bg-navy-bar text-on-navy-bar px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="back-link" href="../owner-dashboard/OwnerDashboard.html" onclick="if(window.history.length&gt;1){event.preventDefault();history.back();}" aria-label="Back" class="w-10 h-10 rounded-full hover:bg-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-navy-bar" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">My Visitors</h1>
+      </div>
+      <span id="society-short" class="font-label text-label-sm text-secondary-container" data-design-text-token="label-sm">Flat A-101</span>
+    </header>
+
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Primary Action: Pre-approve Visitor -->
+      <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Expecting someone?</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pre-approve guests for faster gate entry</p>
+        </div>
+        <button type="button" onclick="togglePreApprove()" class="min-h-11 px-4 py-2 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md hover:bg-primary inline-flex items-center gap-gutter-xs shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-md">Pre-approve</span>
+        </button>
+      </section>
+
+      <!-- Inline Pre-approve Form -->
+      <form id="preapprove-form" hidden onsubmit="submitPreApprove(event)" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pre-approve Visitor (Demo)</h3>
+        <input id="guest-name" type="text" required placeholder="Visitor Name (e.g. Amit Kulkarni)" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface border border-outline-variant font-body text-body-lg">
+        <input id="guest-purpose" type="text" required placeholder="Purpose (e.g. Family Visit / Delivery)" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface border border-outline-variant font-body text-body-lg">
+        <div class="flex gap-gutter-sm">
+          <button type="submit" class="flex-1 min-h-11 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md">Save Pass</button>
+          <button type="button" onclick="togglePreApprove()" class="px-4 min-h-11 rounded-md border border-outline text-on-surface font-label text-label-md">Cancel</button>
+        </div>
+      </form>
+
+      <div id="visitor-banner" hidden class="rounded-md bg-success-container text-on-success-container p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined shrink-0" aria-hidden="true">check_circle</span>
+        <span id="visitor-banner-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+      </div>
+
+      <!-- Pending Gate Approval -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Waiting at Main Gate</h2>
+        <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rohan Deshmukh</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Parcel Delivery · 9822011223</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <button type="button" onclick="approveGate(&#39;Rohan Deshmukh&#39;, true)" class="flex-1 min-h-11 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md hover:bg-primary">Approve Entry</button>
+            <button type="button" onclick="approveGate(&#39;Rohan Deshmukh&#39;, false)" class="flex-1 min-h-11 rounded-md bg-error-container text-on-error-container font-label text-label-md">Deny</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent Visitors -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Visitors</h2>
+        <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vikram Pandey</h3>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Technician · Today, 10:15 AM</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Checked Out</span>
+        </article>
+        <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Jaya More</h3>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Guest · Yesterday, 06:40 PM</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Checked Out</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-around z-30">
+      <a id="nav-home" href="../owner-dashboard/OwnerDashboard.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a id="nav-visitors" href="../my-visitors/MyVisitors.html" aria-current="page" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md bg-surface-container text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Visitors</span>
+      </a>
+      <a id="nav-maint" href="../my-maintenance/MyMaintenance.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+      </a>
+      <a id="nav-notices" href="../notices/Notices.html" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Notices</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var society = params.get('society');
+      var role = params.get('role');
+      try {
+        society = society || localStorage.getItem('nivasmitra_society');
+        role = role || localStorage.getItem('nivasmitra_role');
+      } catch (e) {}
+      society = society || 'sara-kasturi';
+      role = role || 'resident';
+      var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
+      document.getElementById('nav-home').setAttribute('href', '../owner-dashboard/OwnerDashboard.html' + q);
+      document.getElementById('nav-visitors').setAttribute('href', '../my-visitors/MyVisitors.html' + q);
+      document.getElementById('nav-maint').setAttribute('href', '../my-maintenance/MyMaintenance.html' + q);
+      document.getElementById('nav-notices').setAttribute('href', '../notices/Notices.html' + q);
+      document.getElementById('back-link').setAttribute('href', '../owner-dashboard/OwnerDashboard.html' + q);
+    })();
+
+    function togglePreApprove() {
+      var f = document.getElementById('preapprove-form');
+      f.hidden = !f.hidden;
+    }
+
+    function submitPreApprove(e) {
+      e.preventDefault();
+      var name = document.getElementById('guest-name').value.trim();
+      document.getElementById('preapprove-form').hidden = true;
+      document.getElementById('visitor-banner-text').textContent = 'Demo pass created for ' + name + '.';
+      document.getElementById('visitor-banner').hidden = false;
+    }
+
+    function approveGate(name, ok) {
+      document.getElementById('visitor-banner-text').textContent = ok
+        ? 'Demo approval sent to Main Gate for ' + name + '.'
+        : 'Demo entry denied for ' + name + '.';
+      document.getElementById('visitor-banner').hidden = false;
+    }
+  </script>
+
+
+</body></html>
