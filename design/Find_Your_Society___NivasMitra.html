@@ -128,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <label for="society-search" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search by society name or area</label>
         <div class="relative flex items-center">
           <span class="material-symbols-outlined text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-          <input id="society-search" type="search" oninput="filterSocieties()" placeholder="e.g. Sara Kasturi or Chakan" class="w-full min-h-12 pl-11 pr-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
+          <input id="society-search" type="search" oninput="filterSocieties()" placeholder="e.g. Demo Heights Society or Sample District" class="w-full min-h-12 pl-11 pr-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface placeholder:text-on-surface-variant border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-lg">
         </div>
       </section>
 
@@ -140,20 +140,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div id="society-list" class="flex flex-col gap-gutter-md">
-          <!-- Sara Kasturi (Active Society) -->
-          <a href="../sign-in/SignIn.html?society=sara-kasturi" onclick="selectSociety(&#39;sara-kasturi&#39;)" data-society-item="sara kasturi residential society chakan pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <!-- Demo Heights Society (Active Society) -->
+          <a href="../sign-in/SignIn.html?society=demo-heights" onclick="selectSociety(&#39;demo-heights&#39;)" data-society-item="demo heights society sample district demo city" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
             <div class="flex items-center gap-gutter-md">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW8YB3KhQFxOlmT1JYLh0ZeTj1YeH2y0wX-V-fKAnmenXlimdYTDDLX_qOTaojk26ZglnQ3rc8JQ2m_u7PSRlmqrjDzWdThYo8w75OcH2DymgegGufgb0hFW838WYYI1YSVOjiAXwKKeVo9B9Vj2gjfnoA5qoPxccXmTq4DgUt8GXyaaYaYnVC3cs9DhO_NmtY-u3c8MRZaxVy4Am0biS_U_NboF7sXvXCY0NmGdojhxMX-9oTeFf_enhKKg" alt="Sara Kasturi logo" class="w-12 h-12 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/sara_kasturi_logo.png">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%23DCE9FF%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2240%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%231D4ED8%22%3EDH%3C/text%3E%3C/svg%3E" alt="Demo Heights Society logo" class="w-12 h-12 rounded-md object-contain bg-surface border border-outline-variant p-1 shrink-0" data-stitch-original-src="f2c45c33021aeba5===../../images/demo_heights_logo.svg">
               <div class="flex flex-col gap-gutter-xs">
-                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sara Kasturi Residential Society</span>
-                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chakan, Pune · 392 Flats</span>
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Demo Heights Society</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sample District, Demo City · 392 Flats</span>
               </div>
             </div>
             <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
           </a>
 
           <!-- Demo Society 1 -->
-          <a href="../sign-in/SignIn.html?society=demo-green-valley" onclick="selectSociety(&#39;demo-green-valley&#39;)" data-society-item="demo green valley residency hinjewadi pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <a href="../sign-in/SignIn.html?society=demo-green-valley" onclick="selectSociety(&#39;demo-green-valley&#39;)" data-society-item="demo green valley residency north demo zone demo city" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
             <div class="flex items-center gap-gutter-md">
               <div class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
@@ -163,14 +163,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Green Valley Residency</span>
                   <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
                 </div>
-                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hinjewadi, Pune · Sample Data</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">North Demo Zone, Demo City · Sample Data</span>
               </div>
             </div>
             <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
           </a>
 
           <!-- Demo Society 2 -->
-          <a href="../sign-in/SignIn.html?society=demo-skylark" onclick="selectSociety(&#39;demo-skylark&#39;)" data-society-item="demo skylark towers baner pune" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
+          <a href="../sign-in/SignIn.html?society=demo-skylark" onclick="selectSociety(&#39;demo-skylark&#39;)" data-society-item="demo skylark towers west demo zone demo city" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md shadow-sm">
             <div class="flex items-center gap-gutter-md">
               <div class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined" aria-hidden="true">domain</span>
@@ -180,7 +180,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Skylark Towers</span>
                   <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Demo</span>
                 </div>
-                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Baner, Pune · Sample Data</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">West Demo Zone, Demo City · Sample Data</span>
               </div>
             </div>
             <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">chevron_right</span>
@@ -191,7 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="empty-search" hidden class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-on-surface-variant text-3xl" aria-hidden="true">search_off</span>
           <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">No matching society found</p>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Try searching “Sara Kasturi” or “Chakan”.</p>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Try searching “Demo Heights Society” or “Sample District”.</p>
         </div>
       </section>
     </main>

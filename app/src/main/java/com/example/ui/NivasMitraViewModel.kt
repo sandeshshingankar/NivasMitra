@@ -42,10 +42,10 @@ sealed interface AiChatState {
 class NivasMitraViewModel(
     private val repository: SocietyRepository,
     private val aiService: AiAssistantService = AiAssistantService(),
-    initialSocietyId: String = "sara-kasturi",
+    initialSocietyId: String = "demo-heights",
     initialRole: UserRole = UserRole.RESIDENT,
-    initialDisplayName: String = "Sandesh Shingankar",
-    initialFlatNo: String = "A-101"
+    initialDisplayName: String = "Alex Sample",
+    initialFlatNo: String = "Unit-101"
 ) : ViewModel() {
 
     private fun <T> Flow<T>.toUiStateFlow(errorLabel: String): StateFlow<UiState<T>> =
@@ -184,7 +184,7 @@ class NivasMitraViewModel(
 
     fun payBill(bill: MaintenanceBill) {
         viewModelScope.launch {
-            val receipt = "SK-${bill.monthLabel.replace(" ", "-").uppercase()}"
+            val receipt = "DH-${bill.monthLabel.replace(" ", "-").uppercase()}"
             repository.payBill(bill.id, receipt)
                 .onSuccess { _snackbarMessage.value = "Payment recorded! Receipt #$receipt ready." }
                 .onFailure { e -> _snackbarMessage.value = e.localizedMessage ?: "Payment failed." }

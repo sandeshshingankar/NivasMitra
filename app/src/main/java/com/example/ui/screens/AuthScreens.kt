@@ -232,7 +232,7 @@ fun SignInScreen(
                             value = flatNo,
                             onValueChange = onFlatNoChange,
                             label = { Text("Flat Number") },
-                            placeholder = { Text("e.g., A-101") },
+                            placeholder = { Text("e.g., Unit-101") },
                             singleLine = true,
                             shape = RoundedCornerShape(10.dp),
                             colors = OutlinedTextFieldDefaults.colors(
@@ -557,7 +557,7 @@ fun SignUpScreen(
     onGoogleSignInWithProfile: (displayName: String, flatNo: String, role: UserRole) -> Unit
 ) {
     var name by remember { mutableStateOf("") }
-    var flatNo by remember { mutableStateOf("A-101") }
+    var flatNo by remember { mutableStateOf("Unit-101") }
     var selectedRole by remember { mutableStateOf(UserRole.RESIDENT) }
 
     Scaffold(
@@ -607,7 +607,7 @@ fun SignUpScreen(
                         value = name,
                         onValueChange = { name = it },
                         label = { Text("Full Name") },
-                        placeholder = { Text("e.g., Sandesh Shingankar") },
+                        placeholder = { Text("e.g., Alex Sample") },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -617,7 +617,7 @@ fun SignUpScreen(
                         value = flatNo,
                         onValueChange = { flatNo = it },
                         label = { Text("Flat Number") },
-                        placeholder = { Text("e.g., A-101") },
+                        placeholder = { Text("e.g., Unit-101") },
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -749,7 +749,7 @@ private fun SignInScreenPreview() {
         SignInScreen(
             society = com.example.data.AvailableSocieties.first(),
             selectedRole = UserRole.RESIDENT,
-            flatNo = "A-101",
+            flatNo = "Unit-101",
             isAuthenticated = false,
             isSigningIn = false,
             authError = null,

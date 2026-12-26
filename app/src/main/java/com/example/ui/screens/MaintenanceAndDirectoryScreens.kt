@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
@@ -157,7 +158,7 @@ fun MyMaintenanceScreen(
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Receipt No: ${bill.receiptNo.ifBlank { "SK-${bill.monthLabel}" }}", fontWeight = FontWeight.Bold)
+                    Text("Receipt No: ${bill.receiptNo.ifBlank { "DH-${bill.monthLabel}" }}", fontWeight = FontWeight.Bold)
                     Text("Flat: ${bill.flatNo}")
                     Text("Billing Month: ${bill.monthLabel}")
                     Text("Amount Paid: ₹${bill.amount + bill.fine}")
@@ -553,12 +554,20 @@ fun ResidentProfileScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_resident_sandesh),
-                        contentDescription = flat.ownerName,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(68.dp).clip(CircleShape)
-                    )
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(68.dp)
+                            .clip(CircleShape)
+                            .background(NivasSurfaceContainerLow)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Person,
+                            contentDescription = "Generic avatar for ${flat.ownerName}",
+                            tint = NivasPrimary,
+                            modifier = Modifier.size(38.dp)
+                        )
+                    }
                     Spacer(modifier = Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -653,7 +662,7 @@ fun GuardRosterScreen(
         val current = editingGuard
         var name by remember(current) { mutableStateOf(current?.name ?: "") }
         var phone by remember(current) { mutableStateOf(current?.phone ?: "") }
-        var agency by remember(current) { mutableStateOf(current?.agency ?: "from Eagle Security") }
+        var agency by remember(current) { mutableStateOf(current?.agency ?: "from Demo Security Services") }
         var altPhone by remember(current) { mutableStateOf(current?.altPhone ?: "") }
         var shift by remember(current) { mutableStateOf(current?.shift ?: "Day Shift") }
 
@@ -816,12 +825,12 @@ fun GuardRosterScreen(
 private fun MyMaintenancePreview() {
     com.example.ui.theme.NivasMitraTheme {
         MyMaintenanceScreen(
-            flatNo = "A-101",
+            flatNo = "Unit-101",
             billsState = UiState.Success(
                 listOf(
                     MaintenanceBill(
                         id = "demo-bill",
-                        flatNo = "A-101",
+                        flatNo = "Unit-101",
                         monthLabel = "January 2027",
                         amount = 3200,
                         fine = 0,

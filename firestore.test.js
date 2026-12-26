@@ -49,9 +49,9 @@ test("Unauthenticated users cannot read or write any NivasMitra collection", asy
     unauthDb.collection("users").doc(ALICE_UID).set({
       userId: ALICE_UID,
       displayName: "Unauthorized",
-      societyId: "sara-kasturi",
+      societyId: "demo-heights",
       activeRole: "resident",
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       createdAt: past(),
       updatedAt: past(),
     })
@@ -66,10 +66,10 @@ test("UserProfile: owner create, partial update, and cross-user denial", async (
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).set({
       userId: ALICE_UID,
-      displayName: "Sandesh Shingankar",
-      societyId: "sara-kasturi",
+      displayName: "Alex Sample",
+      societyId: "demo-heights",
       activeRole: "resident",
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       seeded: true,
       createdAt: created,
       updatedAt: created,
@@ -104,7 +104,7 @@ test("UserProfile: owner create, partial update, and cross-user denial", async (
   await assertFails(bobDb.collection("users").doc(ALICE_UID).get());
   await assertFails(
     bobDb.collection("users").doc(ALICE_UID).update({
-      flatNo: "B-999",
+      flatNo: "Unit-999",
       updatedAt: past(500),
     })
   );
@@ -114,9 +114,9 @@ test("UserProfile: owner create, partial update, and cross-user denial", async (
     bobDb.collection("users").doc(BOB_UID).set({
       userId: BOB_UID,
       displayName: "Bob",
-      societyId: "sara-kasturi",
+      societyId: "demo-heights",
       activeRole: "resident",
-      flatNo: "A-102",
+      flatNo: "Unit-102",
       createdAt: future(),
       updatedAt: future(),
     })
@@ -130,12 +130,12 @@ test("Visitors: owner CRUD, status update, @DocumentId rejection, and list isola
 
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("visitors").doc("vis_001").set({
-      name: "Rohan Deshmukh",
-      flatNo: "A-101",
-      vehicleNo: "MH12AB1234",
+      name: "Guest Alpha",
+      flatNo: "Unit-101",
+      vehicleNo: "DEMO-0001",
       purpose: "Parcel Delivery",
       category: "Delivery",
-      phone: "9822011223",
+      phone: "000-000-0201",
       status: "PENDING",
       timeIn: "02:15 PM",
       createdAt: created,
@@ -165,7 +165,7 @@ test("Visitors: owner CRUD, status update, @DocumentId rejection, and list isola
     aliceDb.collection("users").doc(ALICE_UID).collection("visitors").doc("vis_002").set({
       id: "vis_002",
       name: "Bad Payload",
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       purpose: "Guest",
       status: "IN",
       createdAt: created,
@@ -177,7 +177,7 @@ test("Visitors: owner CRUD, status update, @DocumentId rejection, and list isola
   await assertFails(
     aliceDb.collection("users").doc(ALICE_UID).collection("visitors").doc("vis_003").set({
       name: "Invalid Status",
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       purpose: "Guest",
       status: "UNKNOWN_STATUS",
       createdAt: created,
@@ -193,7 +193,7 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
 
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("bills").doc("bill_jan_2026").set({
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       monthLabel: "Jan 2026",
       dueDate: "01/01/2026",
       amount: 2000,
@@ -206,7 +206,7 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("bills").doc("bill_jan_2026").update({
       status: "PAID",
-      receiptNo: "SK-2026-01",
+      receiptNo: "DH-2026-01",
       updatedAt: past(1000),
     })
   );
@@ -219,18 +219,18 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
   );
 
   await assertSucceeds(
-    aliceDb.collection("users").doc(ALICE_UID).collection("residents").doc("flat_a101").set({
-      flatNo: "A-101",
-      ownerName: "Sandesh Shingankar",
-      phone: "9876543210",
+    aliceDb.collection("users").doc(ALICE_UID).collection("residents").doc("flat_u101").set({
+      flatNo: "Unit-101",
+      ownerName: "Alex Sample",
+      phone: "000-000-0101",
       floor: "1st Floor",
       vehiclesSummary: "2 (1 Two-wheeler, 1 Four-wheeler)",
-      vehicleNumbers: "MH12AB1234",
+      vehicleNumbers: "DEMO-0001",
       pets: "1 Dog",
       familyMembers: 4,
       occupancy: "Owner Occupied",
       maintenanceStatus: "Paid (March 2026)",
-      emergencyContact: "9845601122",
+      emergencyContact: "000-000-0199",
       createdAt: created,
       updatedAt: created,
     })
@@ -238,10 +238,10 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
 
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("guards").doc("guard_1").set({
-      name: "Rakesh Singh",
-      phone: "9870843210",
-      agency: "Eagle Security",
-      altPhone: "9883722490",
+      name: "Guard Alpha",
+      phone: "000-000-0301",
+      agency: "Demo Security Services",
+      altPhone: "000-000-0311",
       shift: "Day Shift",
       status: "ACTIVE",
       createdAt: created,
@@ -264,8 +264,8 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("complaints").doc("comp_1").set({
       title: "Corridor Light Flickering",
-      description: "First floor lobby light near lift B needs replacement.",
-      flatNo: "A-101",
+      description: "First floor lobby light near lift 2 needs replacement.",
+      flatNo: "Unit-101",
       category: "Electrical",
       status: "OPEN",
       createdAt: created,
@@ -278,7 +278,7 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
       amenity: "Clubhouse Hall",
       dateLabel: "28 Dec 2026",
       timeSlot: "06:00 PM - 10:00 PM",
-      flatNo: "A-101",
+      flatNo: "Unit-101",
       status: "PENDING",
       createdAt: created,
       updatedAt: created,
@@ -287,7 +287,7 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
 
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("fines").doc("fine_1").set({
-      flatNo: "B-204",
+      flatNo: "Unit-204",
       reason: "Visitor parking overnight without pass",
       amount: 500,
       dateLabel: "15 Dec 2026",
@@ -300,7 +300,7 @@ test("Bills, Residents, Guards, Notices, Complaints, Bookings, Fines, ChatMessag
   await assertSucceeds(
     aliceDb.collection("users").doc(ALICE_UID).collection("chatMessages").doc("msg_1").set({
       sender: "user",
-      text: "A-203",
+      text: "Unit-203",
       createdAt: created,
     })
   );

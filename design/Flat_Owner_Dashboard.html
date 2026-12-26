@@ -130,11 +130,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Resident Profile Banner -->
       <section class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md shadow-sm">
         <div class="flex flex-col gap-gutter-xs">
-          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome, Mr. Sandesh</h1>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome, Alex Sample</h1>
           <p class="font-title text-title-md text-secondary tabular-nums" data-design-text-token="title-md">Flat No. A 101 · Demo Resident</p>
-          <span id="society-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sara Kasturi Residential Society</span>
+          <span id="society-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Demo Heights Society</span>
         </div>
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwqVH0RPKeRsQoJE8aw8VgfjrMnR-PIlxMBW0K4GpdU5vdkhl9CqdyiuPTBh_lQ0XM_X9pmD6rrG85gyZS3FMOD4Npn3Hxqfw_n-jord5-o2iEpN0fZaQLnr1vl-IzU9PABQm4BtCkAy2sJlNgfZ07nWEbMsBh8fI2gX_b_-Oze9dW0MIHJN7cQlIip-soPdbZxDVOES2wRV-lZQCKg-js48l7hbqAF89Wr82g3-8MQnS21ouhXI2I6_E" alt="Mr. Sandesh profile photo" class="w-20 h-24 rounded-md object-cover border border-outline-variant shrink-0" data-stitch-original-src="490140e07f33390a===../../images/resident_sandesh.png">
+        <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%23E5E7EB%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2211%22%20fill%3D%22%236B7280%22/%3E%3Cpath%20d%3D%22M14%2054c2-11%2010-16%2018-16s16%205%2018%2016%22%20fill%3D%22%236B7280%22/%3E%3C/svg%3E" alt="Generic resident avatar" class="w-20 h-24 rounded-md object-cover border border-outline-variant shrink-0">
       </section>
 
       <!-- Most Frequent Action: Maintenance Due -->
@@ -243,14 +243,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         society = society || localStorage.getItem('nivasmitra_society');
         localStorage.setItem('nivasmitra_role', role);
       } catch (e) {}
-      society = society || 'sara-kasturi';
+      society = society || 'demo-heights';
 
       var names = {
-        'sara-kasturi': 'Sara Kasturi Residential Society, Chakan',
-        'demo-green-valley': 'Demo — Green Valley Residency, Hinjewadi',
-        'demo-skylark': 'Demo — Skylark Towers, Baner'
+        'demo-heights': 'Demo Heights Society, Sample District',
+        'demo-green-valley': 'Demo — Green Valley Residency, North Demo Zone',
+        'demo-skylark': 'Demo — Skylark Towers, West Demo Zone'
       };
-      document.getElementById('society-subtitle').textContent = names[society] || names['sara-kasturi'];
+      document.getElementById('society-subtitle').textContent = names[society] || names['demo-heights'];
 
       var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
       ['notif-link', 'primary-maint-cta', 'link-visitors', 'link-complaints', 'link-booking', 'link-notices', 'link-emergency', 'link-fines', 'ai-link', 'nav-home', 'nav-visitors', 'nav-maint', 'nav-notices'].forEach(function (id) {

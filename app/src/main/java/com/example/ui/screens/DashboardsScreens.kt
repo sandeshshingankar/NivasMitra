@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.ReportProblem
@@ -217,7 +218,7 @@ fun OwnerDashboardScreen(
         topBar = {
             NivasTopBar(
                 title = "Flat Owner Portal",
-                subtitle = "${society.shortName} • Flat ${profile?.flatNo ?: "A-101"}",
+                subtitle = "${society.shortName} • Flat ${profile?.flatNo ?: "Unit-101"}",
                 trailingIcon = Icons.Filled.SwapHoriz,
                 trailingContentDescription = "Switch role or sign out",
                 onTrailingClick = { showSwitchDialog = true },
@@ -246,9 +247,9 @@ fun OwnerDashboardScreen(
         ) {
             DashboardHeroCard(
                 society = society,
-                greeting = "Hello, ${profile?.displayName ?: "Sandesh Shingankar"}",
-                badgeText = "Flat ${profile?.flatNo ?: "A-101"}",
-                avatarRes = R.drawable.img_resident_sandesh
+                greeting = "Hello, ${profile?.displayName ?: "Alex Sample"}",
+                badgeText = "Flat ${profile?.flatNo ?: "Unit-101"}",
+                showGenericAvatar = true
             )
 
             if (pendingVisitorsCount > 0 || overdueBillsCount > 0) {
@@ -425,7 +426,7 @@ fun GuardDashboardScreen(
                 society = society,
                 greeting = "Main Gate Desk",
                 badgeText = "On Duty",
-                avatarRes = null
+                showGenericAvatar = false
             )
 
             Row(
@@ -584,7 +585,7 @@ fun AdminDashboardScreen(
                 society = society,
                 greeting = "Committee Overview",
                 badgeText = "$flatsCount Flats",
-                avatarRes = null
+                showGenericAvatar = false
             )
 
             Row(
@@ -705,7 +706,7 @@ private fun DashboardHeroCard(
     society: SocietyInfo,
     greeting: String,
     badgeText: String,
-    avatarRes: Int?
+    showGenericAvatar: Boolean
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -720,15 +721,21 @@ private fun DashboardHeroCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (avatarRes != null) {
-                Image(
-                    painter = painterResource(id = avatarRes),
-                    contentDescription = "Resident avatar",
-                    contentScale = ContentScale.Crop,
+            if (showGenericAvatar) {
+                Box(
+                    contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(56.dp)
                         .clip(CircleShape)
-                )
+                        .background(Color.White.copy(alpha = 0.18f))
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Person,
+                        contentDescription = "Resident avatar",
+                        tint = Color.White,
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
             } else {
                 SocietyLogo(societyId = society.id, size = 56.dp)
             }

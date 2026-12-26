@@ -162,7 +162,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
         <footer class="px-gutter-lg pb-gutter-lg flex justify-end gap-gutter-sm">
-          <button type="button" onclick="alert(&#39;Receipt #SK-2026-02 downloaded (Preview)&#39;)" class="min-h-10 px-4 py-2 rounded-md bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high inline-flex items-center gap-gutter-xs">
+          <button type="button" onclick="alert(&#39;Receipt #DH-2026-02 downloaded (Preview)&#39;)" class="min-h-10 px-4 py-2 rounded-md bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high inline-flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-on-surface" aria-hidden="true">download</span>
             <span data-design-text-token="label-md">Receipt</span>
           </button>
@@ -185,7 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
         <footer class="px-gutter-lg pb-gutter-lg flex justify-end gap-gutter-sm">
-          <button type="button" onclick="alert(&#39;Receipt #SK-2026-03 downloaded (Preview)&#39;)" class="min-h-10 px-4 py-2 rounded-md bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high inline-flex items-center gap-gutter-xs">
+          <button type="button" onclick="alert(&#39;Receipt #DH-2026-03 downloaded (Preview)&#39;)" class="min-h-10 px-4 py-2 rounded-md bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high inline-flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-on-surface" aria-hidden="true">download</span>
             <span data-design-text-token="label-md">Receipt</span>
           </button>
@@ -228,7 +228,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         society = society || localStorage.getItem('nivasmitra_society');
         role = role || localStorage.getItem('nivasmitra_role');
       } catch (e) {}
-      society = society || 'sara-kasturi';
+      society = society || 'demo-heights';
       role = role || 'resident';
       var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
       var homeHref = role === 'admin' ? '../admin-dashboard/AdminDashboard.html' : '../owner-dashboard/OwnerDashboard.html';

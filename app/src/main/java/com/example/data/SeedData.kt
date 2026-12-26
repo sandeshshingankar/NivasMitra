@@ -2,178 +2,178 @@ package com.example.data
 
 object SeedData {
     val emergencyContacts = listOf(
-        EmergencyContactItem("ec_gate", "Main Gate Security", "24x7 Security Desk", "9870843210", "24 Hours"),
-        EmergencyContactItem("ec_manager", "Society Manager", "Office & Operations", "9822098765", "9 AM - 7 PM"),
-        EmergencyContactItem("ec_chairman", "Committee Chairman", "Escalations & Notices", "9850112233", "8 AM - 9 PM"),
-        EmergencyContactItem("ec_police", "Police Helpline", "Emergency Response", "100", "24 Hours"),
-        EmergencyContactItem("ec_ambulance", "Ambulance / Medical", "Emergency Medical", "108", "24 Hours"),
-        EmergencyContactItem("ec_fire", "Fire Brigade", "Fire Emergency", "101", "24 Hours"),
-        EmergencyContactItem("ec_electrician", "Sunil Kumar", "Society Electrician", "9810723456", "8 AM - 8 PM"),
-        EmergencyContactItem("ec_plumber", "Mahesh Shinde", "Society Plumber", "9765412398", "8 AM - 8 PM")
+        EmergencyContactItem("ec_gate", "Main Gate Security", "24x7 Security Desk (Demo)", "000-000-0401", "24 Hours"),
+        EmergencyContactItem("ec_manager", "Society Manager", "Office & Operations (Demo)", "000-000-0402", "9 AM - 7 PM"),
+        EmergencyContactItem("ec_chairman", "Committee Chair", "Escalations & Notices (Demo)", "000-000-0403", "8 AM - 9 PM"),
+        EmergencyContactItem("ec_police", "Police Helpline (Placeholder)", "Emergency Response Demo", "000-000-0901", "24 Hours"),
+        EmergencyContactItem("ec_ambulance", "Ambulance / Medical (Placeholder)", "Emergency Medical Demo", "000-000-0902", "24 Hours"),
+        EmergencyContactItem("ec_fire", "Fire Brigade (Placeholder)", "Fire Emergency Demo", "000-000-0903", "24 Hours"),
+        EmergencyContactItem("ec_electrician", "Technician One", "Society Electrician (Demo)", "000-000-0404", "8 AM - 8 PM"),
+        EmergencyContactItem("ec_plumber", "Technician Two", "Society Plumber (Demo)", "000-000-0405", "8 AM - 8 PM")
     )
 
     val residents = listOf(
         mapOf(
-            "docId" to "flat_a101",
-            "flatNo" to "A-101",
-            "ownerName" to "Sandesh Shingankar",
-            "phone" to "9876543210",
+            "docId" to "flat_u101",
+            "flatNo" to "Unit-101",
+            "ownerName" to "Alex Sample",
+            "phone" to "000-000-0101",
             "floor" to "1st Floor",
             "vehiclesSummary" to "2 (1 Two-wheeler, 1 Four-wheeler)",
-            "vehicleNumbers" to "MH12AB1234, MH14CD4521",
+            "vehicleNumbers" to "DEMO-0001, DEMO-0002",
             "pets" to "1 Dog",
             "familyMembers" to 4L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "1 Bill Overdue (Jan 2026)",
-            "emergencyContact" to "9845601122"
+            "emergencyContact" to "000-000-0199"
         ),
         mapOf(
-            "docId" to "flat_a102",
-            "flatNo" to "A-102",
-            "ownerName" to "Mrs. Sneha Kulkarni",
-            "phone" to "9822334455",
+            "docId" to "flat_u102",
+            "flatNo" to "Unit-102",
+            "ownerName" to "Jordan Example",
+            "phone" to "000-000-0102",
             "floor" to "1st Floor",
             "vehiclesSummary" to "1 Four-wheeler",
-            "vehicleNumbers" to "MH12KL8890",
+            "vehicleNumbers" to "DEMO-0003",
             "pets" to "None",
             "familyMembers" to 3L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9822001199"
+            "emergencyContact" to "000-000-0198"
         ),
         mapOf(
-            "docId" to "flat_a103",
-            "flatNo" to "A-103",
-            "ownerName" to "Mr. Amit Deshmukh",
-            "phone" to "9850123456",
+            "docId" to "flat_u103",
+            "flatNo" to "Unit-103",
+            "ownerName" to "Taylor Resident",
+            "phone" to "000-000-0103",
             "floor" to "1st Floor",
             "vehiclesSummary" to "2 Two-wheelers",
-            "vehicleNumbers" to "MH14EF2398",
+            "vehicleNumbers" to "DEMO-0004",
             "pets" to "None",
             "familyMembers" to 4L,
             "occupancy" to "Tenant Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9850998877"
+            "emergencyContact" to "000-000-0197"
         ),
         mapOf(
-            "docId" to "flat_a104",
-            "flatNo" to "A-104",
-            "ownerName" to "Mr. Vivek Joshi",
-            "phone" to "9765001122",
+            "docId" to "flat_u104",
+            "flatNo" to "Unit-104",
+            "ownerName" to "Morgan Placeholder",
+            "phone" to "000-000-0104",
             "floor" to "1st Floor",
             "vehiclesSummary" to "1 Four-wheeler",
-            "vehicleNumbers" to "MH12PQ7712",
+            "vehicleNumbers" to "DEMO-0005",
             "pets" to "1 Cat",
             "familyMembers" to 2L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9765110022"
+            "emergencyContact" to "000-000-0196"
         ),
         mapOf(
-            "docId" to "flat_a105",
-            "flatNo" to "A-105",
-            "ownerName" to "Mr. Rajesh Sharma",
-            "phone" to "9867012345",
+            "docId" to "flat_u105",
+            "flatNo" to "Unit-105",
+            "ownerName" to "Casey Demo",
+            "phone" to "000-000-0105",
             "floor" to "1st Floor",
             "vehiclesSummary" to "1 Four-wheeler, 1 Two-wheeler",
-            "vehicleNumbers" to "MH12RS3344",
+            "vehicleNumbers" to "DEMO-0006",
             "pets" to "None",
             "familyMembers" to 5L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9867554433"
+            "emergencyContact" to "000-000-0195"
         ),
         mapOf(
-            "docId" to "flat_a106",
-            "flatNo" to "A-106",
-            "ownerName" to "Mrs. Kavita Patil",
-            "phone" to "9890445566",
+            "docId" to "flat_u106",
+            "flatNo" to "Unit-106",
+            "ownerName" to "Riley Sample",
+            "phone" to "000-000-0106",
             "floor" to "1st Floor",
             "vehiclesSummary" to "1 Two-wheeler",
-            "vehicleNumbers" to "MH14GH9012",
+            "vehicleNumbers" to "DEMO-0007",
             "pets" to "None",
             "familyMembers" to 3L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9890112233"
+            "emergencyContact" to "000-000-0194"
         ),
         mapOf(
-            "docId" to "flat_a203",
-            "flatNo" to "A-203",
-            "ownerName" to "Sandesh Shingankar",
-            "phone" to "9876543210",
+            "docId" to "flat_u203",
+            "flatNo" to "Unit-203",
+            "ownerName" to "Alex Sample",
+            "phone" to "000-000-0101",
             "floor" to "2nd Floor",
             "vehiclesSummary" to "1 Four-wheeler",
-            "vehicleNumbers" to "MH12AB1234",
+            "vehicleNumbers" to "DEMO-0001",
             "pets" to "None",
             "familyMembers" to 4L,
             "occupancy" to "Owner Occupied",
             "maintenanceStatus" to "Paid (March 2026)",
-            "emergencyContact" to "9845601122"
+            "emergencyContact" to "000-000-0199"
         )
     )
 
     val visitors = listOf(
         mapOf(
-            "docId" to "vis_rohan",
-            "name" to "Rohan Deshmukh",
-            "flatNo" to "A-101",
-            "vehicleNo" to "MH12TV4410",
+            "docId" to "vis_sample_1",
+            "name" to "Guest Alpha",
+            "flatNo" to "Unit-101",
+            "vehicleNo" to "DEMO-1001",
             "purpose" to "Parcel Delivery",
             "category" to "Delivery",
-            "phone" to "9822011223",
-            "notes" to "Amazon box waiting at main gate",
+            "phone" to "000-000-0201",
+            "notes" to "Sample parcel waiting at main gate",
             "status" to "PENDING",
             "timeIn" to "02:35 PM",
             "timeOut" to ""
         ),
         mapOf(
-            "docId" to "vis_vikram",
-            "name" to "Vikram Pandey",
-            "flatNo" to "C-302",
-            "vehicleNo" to "MH14DL8821",
+            "docId" to "vis_sample_2",
+            "name" to "Courier Beta",
+            "flatNo" to "Unit-302",
+            "vehicleNo" to "DEMO-1002",
             "purpose" to "Food Delivery",
             "category" to "Delivery Boy",
-            "phone" to "9886791201",
+            "phone" to "000-000-0202",
             "notes" to "Completed delivery",
             "status" to "OUT",
             "timeIn" to "02:10 PM",
             "timeOut" to "02:25 PM"
         ),
         mapOf(
-            "docId" to "vis_rajesh",
-            "name" to "Rajesh Pawar",
-            "flatNo" to "A-105",
-            "vehicleNo" to "MH12GN1129",
-            "purpose" to "For Mr. Sharma",
+            "docId" to "vis_sample_3",
+            "name" to "Visitor Gamma",
+            "flatNo" to "Unit-105",
+            "vehicleNo" to "DEMO-1003",
+            "purpose" to "For Casey Demo",
             "category" to "Visitor",
-            "phone" to "9867012345",
+            "phone" to "000-000-0203",
             "notes" to "Family guest",
             "status" to "IN",
             "timeIn" to "01:28 PM",
             "timeOut" to ""
         ),
         mapOf(
-            "docId" to "vis_jaya",
-            "name" to "Jaya More",
-            "flatNo" to "D-203, D-204 & D-205",
+            "docId" to "vis_sample_4",
+            "name" to "Staff Delta",
+            "flatNo" to "Unit-203, Unit-204 & Unit-205",
             "vehicleNo" to "",
             "purpose" to "Daily Staff",
             "category" to "Maid",
-            "phone" to "8671234509",
+            "phone" to "000-000-0204",
             "notes" to "Regular morning shift",
             "status" to "OUT",
             "timeIn" to "08:00 AM",
             "timeOut" to "11:40 AM"
         ),
         mapOf(
-            "docId" to "vis_sunil",
-            "name" to "Sunil Kumar",
-            "flatNo" to "B-501",
-            "vehicleNo" to "MH14WK3305",
+            "docId" to "vis_sample_5",
+            "name" to "Technician One",
+            "flatNo" to "Unit-501",
+            "vehicleNo" to "DEMO-1005",
             "purpose" to "Fix switch",
             "category" to "Electrician",
-            "phone" to "9810723456",
+            "phone" to "000-000-0205",
             "notes" to "Society maintenance call",
             "status" to "OUT",
             "timeIn" to "10:00 AM",
@@ -184,7 +184,7 @@ object SeedData {
     val bills = listOf(
         mapOf(
             "docId" to "bill_jan_2026",
-            "flatNo" to "A-101",
+            "flatNo" to "Unit-101",
             "monthLabel" to "Jan 2026",
             "dueDate" to "01/01/2026",
             "amount" to 2000L,
@@ -194,60 +194,60 @@ object SeedData {
         ),
         mapOf(
             "docId" to "bill_feb_2026",
-            "flatNo" to "A-101",
+            "flatNo" to "Unit-101",
             "monthLabel" to "Feb 2026",
             "dueDate" to "01/02/2026",
             "amount" to 2000L,
             "fine" to 0L,
             "status" to "PAID",
-            "receiptNo" to "SK-2026-02"
+            "receiptNo" to "DH-2026-02"
         ),
         mapOf(
             "docId" to "bill_mar_2026",
-            "flatNo" to "A-101",
+            "flatNo" to "Unit-101",
             "monthLabel" to "Mar 2026",
             "dueDate" to "01/03/2026",
             "amount" to 2000L,
             "fine" to 0L,
             "status" to "PAID",
-            "receiptNo" to "SK-2026-03"
+            "receiptNo" to "DH-2026-03"
         )
     )
 
     val guards = listOf(
         mapOf(
-            "docId" to "guard_rakesh",
-            "name" to "Rakesh Singh",
-            "phone" to "9870843210",
-            "agency" to "from Eagle Security",
-            "altPhone" to "9883722490",
+            "docId" to "guard_alpha",
+            "name" to "Guard Alpha",
+            "phone" to "000-000-0301",
+            "agency" to "from Demo Security Services",
+            "altPhone" to "000-000-0311",
             "shift" to "Day Shift",
             "status" to "ACTIVE"
         ),
         mapOf(
-            "docId" to "guard_ravi",
-            "name" to "Ravi Yadav",
-            "phone" to "9870663210",
-            "agency" to "from Shield Force",
-            "altPhone" to "9780672349",
+            "docId" to "guard_beta",
+            "name" to "Guard Beta",
+            "phone" to "000-000-0302",
+            "agency" to "from Sample Watch Agency",
+            "altPhone" to "000-000-0312",
             "shift" to "Night Shift",
             "status" to "ACTIVE"
         ),
         mapOf(
-            "docId" to "guard_anand",
-            "name" to "Anand Kumar",
-            "phone" to "9870378214",
+            "docId" to "guard_gamma",
+            "name" to "Guard Gamma",
+            "phone" to "000-000-0303",
             "agency" to "Self-employed",
-            "altPhone" to "9800173456",
+            "altPhone" to "000-000-0313",
             "shift" to "Day Shift",
             "status" to "ACTIVE"
         ),
         mapOf(
-            "docId" to "guard_vijay",
-            "name" to "Vijay Sharma",
-            "phone" to "9870369210",
-            "agency" to "from Eagle Security",
-            "altPhone" to "9860122496",
+            "docId" to "guard_delta",
+            "name" to "Guard Delta",
+            "phone" to "000-000-0304",
+            "agency" to "from Demo Security Services",
+            "altPhone" to "000-000-0314",
             "shift" to "Night Shift",
             "status" to "ACTIVE"
         )
@@ -257,7 +257,7 @@ object SeedData {
         mapOf(
             "docId" to "notice_water",
             "title" to "Overhead Water Tank Cleaning",
-            "body" to "Cleaning of Wings A & B overhead tanks is scheduled for Sunday from 9:00 AM to 1:00 PM. Please store water in advance.",
+            "body" to "Cleaning of Blocks 1 & 2 overhead tanks is scheduled for Sunday from 9:00 AM to 1:00 PM. Please store water in advance.",
             "category" to "Maintenance",
             "dateLabel" to "21 Dec 2026",
             "pinned" to true
@@ -284,24 +284,24 @@ object SeedData {
         mapOf(
             "docId" to "comp_light",
             "title" to "Lobby LED Light Flickering",
-            "description" to "First floor corridor LED near Lift B has been flickering since yesterday evening.",
-            "flatNo" to "A-101",
+            "description" to "First floor corridor LED near Lift 2 has been flickering since yesterday evening.",
+            "flatNo" to "Unit-101",
             "category" to "Electrical",
             "status" to "OPEN"
         ),
         mapOf(
             "docId" to "comp_lift",
-            "title" to "Wing C Lift Door Sensor Slow",
+            "title" to "Block 3 Lift Door Sensor Slow",
             "description" to "Lift door takes several seconds to close on floor 4. Needs technician check.",
-            "flatNo" to "C-302",
+            "flatNo" to "Unit-302",
             "category" to "Elevator",
             "status" to "IN_PROGRESS"
         ),
         mapOf(
             "docId" to "comp_water",
             "title" to "Low Water Pressure in Evening",
-            "description" to "Issue resolved after valve replacement on Wing A booster pump.",
-            "flatNo" to "A-105",
+            "description" to "Issue resolved after valve replacement on Block 1 booster pump.",
+            "flatNo" to "Unit-105",
             "category" to "Plumbing",
             "status" to "RESOLVED"
         )
@@ -313,7 +313,7 @@ object SeedData {
             "amenity" to "Clubhouse Hall",
             "dateLabel" to "28 Dec 2026",
             "timeSlot" to "06:00 PM - 10:00 PM",
-            "flatNo" to "A-101",
+            "flatNo" to "Unit-101",
             "status" to "PENDING"
         ),
         mapOf(
@@ -321,7 +321,7 @@ object SeedData {
             "amenity" to "Society Garden Lawn",
             "dateLabel" to "10 Jan 2027",
             "timeSlot" to "05:00 PM - 09:00 PM",
-            "flatNo" to "A-104",
+            "flatNo" to "Unit-104",
             "status" to "APPROVED"
         )
     )
@@ -329,7 +329,7 @@ object SeedData {
     val fines = listOf(
         mapOf(
             "docId" to "fine_parking",
-            "flatNo" to "A-101",
+            "flatNo" to "Unit-101",
             "reason" to "Visitor car parked in fire lane overnight",
             "amount" to 500L,
             "dateLabel" to "15 Dec 2026",
@@ -337,7 +337,7 @@ object SeedData {
         ),
         mapOf(
             "docId" to "fine_waste",
-            "flatNo" to "A-103",
+            "flatNo" to "Unit-103",
             "reason" to "Unsegregated dry/wet waste disposal",
             "amount" to 200L,
             "dateLabel" to "04 Dec 2026",

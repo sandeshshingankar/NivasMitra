@@ -582,7 +582,7 @@ fun FineManagementScreen(
     }
 
     if (showAdd) {
-        var flatNo by remember { mutableStateOf("A-101") }
+        var flatNo by remember { mutableStateOf("Unit-101") }
         var reason by remember { mutableStateOf("") }
         var amountText by remember { mutableStateOf("500") }
 

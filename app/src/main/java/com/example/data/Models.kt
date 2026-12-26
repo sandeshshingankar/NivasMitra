@@ -28,10 +28,10 @@ data class SocietyInfo(
 
 val AvailableSocieties = listOf(
     SocietyInfo(
-        id = "sara-kasturi",
-        name = "Sara Kasturi Residential Society",
-        shortName = "Sara Kasturi Society",
-        area = "Chakan, Pune",
+        id = "demo-heights",
+        name = "Demo Heights Society",
+        shortName = "Demo Heights Society",
+        area = "Sample District, Demo City",
         totalFlats = 392,
         demo = false
     ),
@@ -39,7 +39,7 @@ val AvailableSocieties = listOf(
         id = "demo-green-valley",
         name = "Green Valley Residency",
         shortName = "Green Valley Residency",
-        area = "Hinjewadi, Pune",
+        area = "North Demo Zone, Demo City",
         totalFlats = 180,
         demo = true
     ),
@@ -47,7 +47,7 @@ val AvailableSocieties = listOf(
         id = "demo-skylark",
         name = "Skylark Towers",
         shortName = "Skylark Towers",
-        area = "Baner, Pune",
+        area = "West Demo Zone, Demo City",
         totalFlats = 240,
         demo = true
     )
@@ -61,11 +61,11 @@ fun findSociety(societyId: String?): SocietyInfo =
 data class UserProfile(
     @DocumentId val id: String = "",
     val userId: String = "",
-    val displayName: String = "Sandesh Shingankar",
-    val societyId: String = "sara-kasturi",
+    val displayName: String = "Alex Sample",
+    val societyId: String = "demo-heights",
     val activeRole: String = "resident",
-    val flatNo: String = "A-101",
-    val phone: String = "9876543210",
+    val flatNo: String = "Unit-101",
+    val phone: String = "000-000-0101",
     val seeded: Boolean = false,
     @ServerTimestamp val createdAt: Timestamp? = null,
     @ServerTimestamp val updatedAt: Timestamp? = null
@@ -93,7 +93,7 @@ data class VisitorEntry(
 @IgnoreExtraProperties
 data class MaintenanceBill(
     @DocumentId val id: String = "",
-    val flatNo: String = "A-101",
+    val flatNo: String = "Unit-101",
     val monthLabel: String = "",
     val dueDate: String = "",
     val amount: Long = 0L,
@@ -156,7 +156,7 @@ data class ComplaintItem(
     @DocumentId val id: String = "",
     val title: String = "",
     val description: String = "",
-    val flatNo: String = "A-101",
+    val flatNo: String = "Unit-101",
     val category: String = "Maintenance",
     val status: String = "OPEN",
     @ServerTimestamp val createdAt: Timestamp? = null,
@@ -170,7 +170,7 @@ data class AmenityBooking(
     val amenity: String = "",
     val dateLabel: String = "",
     val timeSlot: String = "",
-    val flatNo: String = "A-101",
+    val flatNo: String = "Unit-101",
     val status: String = "PENDING",
     @ServerTimestamp val createdAt: Timestamp? = null,
     @ServerTimestamp val updatedAt: Timestamp? = null

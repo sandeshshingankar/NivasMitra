@@ -124,17 +124,17 @@ class SocietyRepository(private val db: FirebaseFirestore) {
             val snap = ref.get().await()
             val alreadySeeded = snap.exists() && (snap.getBoolean("seeded") == true)
             if (!snap.exists()) {
-                val safeName = defaultDisplayName.trim().take(120).ifEmpty { "Sandesh Shingankar" }
+                val safeName = defaultDisplayName.trim().take(120).ifEmpty { "Alex Sample" }
                 val safeRole = UserRole.fromKey(defaultRole).key
-                val safeFlat = defaultFlatNo.trim().take(40).ifEmpty { "A-101" }
+                val safeFlat = defaultFlatNo.trim().take(40).ifEmpty { "Unit-101" }
                 ref.set(
                     mapOf(
                         "userId" to uid,
                         "displayName" to safeName,
-                        "societyId" to defaultSocietyId.ifBlank { "sara-kasturi" },
+                        "societyId" to defaultSocietyId.ifBlank { "demo-heights" },
                         "activeRole" to safeRole,
                         "flatNo" to safeFlat,
-                        "phone" to "9876543210",
+                        "phone" to "000-000-0101",
                         "seeded" to false,
                         "createdAt" to FieldValue.serverTimestamp(),
                         "updatedAt" to FieldValue.serverTimestamp()
@@ -192,7 +192,7 @@ class SocietyRepository(private val db: FirebaseFirestore) {
             val ref = userDoc(uid)
             path = ref.path
             val updates = mutableMapOf<String, Any>(
-                "societyId" to societyId.trim().take(80).ifEmpty { "sara-kasturi" },
+                "societyId" to societyId.trim().take(80).ifEmpty { "demo-heights" },
                 "activeRole" to role.key,
                 "updatedAt" to FieldValue.serverTimestamp()
             )
@@ -469,7 +469,7 @@ class SocietyRepository(private val db: FirebaseFirestore) {
                 mapOf(
                     "title" to title.trim().take(160),
                     "description" to description.trim().take(2000),
-                    "flatNo" to flatNo.trim().take(40).ifEmpty { "A-101" },
+                    "flatNo" to flatNo.trim().take(40).ifEmpty { "Unit-101" },
                     "category" to category.trim().take(60).ifEmpty { "Maintenance" },
                     "status" to "OPEN",
                     "createdAt" to FieldValue.serverTimestamp(),
@@ -513,7 +513,7 @@ class SocietyRepository(private val db: FirebaseFirestore) {
                     "amenity" to amenity.trim().take(100),
                     "dateLabel" to dateLabel.trim().take(60),
                     "timeSlot" to timeSlot.trim().take(80).ifEmpty { "06:00 PM - 09:00 PM" },
-                    "flatNo" to flatNo.trim().take(40).ifEmpty { "A-101" },
+                    "flatNo" to flatNo.trim().take(40).ifEmpty { "Unit-101" },
                     "status" to "PENDING",
                     "createdAt" to FieldValue.serverTimestamp(),
                     "updatedAt" to FieldValue.serverTimestamp()

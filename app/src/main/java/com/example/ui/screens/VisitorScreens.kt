@@ -294,7 +294,7 @@ fun NewVisitorEntryScreen(
     ) -> Unit
 ) {
     var name by remember { mutableStateOf("") }
-    var flatNo by remember { mutableStateOf("A-101") }
+    var flatNo by remember { mutableStateOf("Unit-101") }
     var purpose by remember { mutableStateOf("") }
     var vehicleNo by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }

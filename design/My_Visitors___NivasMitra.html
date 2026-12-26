@@ -119,7 +119,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <h1 class="font-title text-title-md text-on-navy-bar" data-design-text-token="title-md">My Visitors</h1>
       </div>
-      <span id="society-short" class="font-label text-label-sm text-secondary-container" data-design-text-token="label-sm">Flat A-101</span>
+      <span id="society-short" class="font-label text-label-sm text-secondary-container" data-design-text-token="label-sm">Flat Unit-101</span>
     </header>
 
     <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
@@ -138,7 +138,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Inline Pre-approve Form -->
       <form id="preapprove-form" hidden onsubmit="submitPreApprove(event)" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pre-approve Visitor (Demo)</h3>
-        <input id="guest-name" type="text" required placeholder="Visitor Name (e.g. Amit Kulkarni)" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface border border-outline-variant font-body text-body-lg">
+        <input id="guest-name" type="text" required placeholder="Visitor Name (e.g. Guest Example)" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface border border-outline-variant font-body text-body-lg">
         <input id="guest-purpose" type="text" required placeholder="Purpose (e.g. Family Visit / Delivery)" class="w-full min-h-12 px-gutter-lg py-gutter-md rounded-md bg-input-surface text-on-input-surface border border-outline-variant font-body text-body-lg">
         <div class="flex gap-gutter-sm">
           <button type="submit" class="flex-1 min-h-11 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md">Save Pass</button>
@@ -157,14 +157,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
           <div class="flex items-start justify-between gap-gutter-sm">
             <div>
-              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rohan Deshmukh</h3>
-              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Parcel Delivery · 9822011223</p>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Guest Alpha</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Parcel Delivery · 000-000-0201</p>
             </div>
             <span class="px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
           </div>
           <div class="flex gap-gutter-sm">
-            <button type="button" onclick="approveGate(&#39;Rohan Deshmukh&#39;, true)" class="flex-1 min-h-11 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md hover:bg-primary">Approve Entry</button>
-            <button type="button" onclick="approveGate(&#39;Rohan Deshmukh&#39;, false)" class="flex-1 min-h-11 rounded-md bg-error-container text-on-error-container font-label text-label-md">Deny</button>
+            <button type="button" onclick="approveGate(&#39;Guest Alpha&#39;, true)" class="flex-1 min-h-11 rounded-md bg-primary-cta text-on-primary-cta font-label text-label-md hover:bg-primary">Approve Entry</button>
+            <button type="button" onclick="approveGate(&#39;Guest Alpha&#39;, false)" class="flex-1 min-h-11 rounded-md bg-error-container text-on-error-container font-label text-label-md">Deny</button>
           </div>
         </article>
       </section>
@@ -174,14 +174,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Visitors</h2>
         <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
           <div>
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vikram Pandey</h3>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Courier Beta</h3>
             <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Technician · Today, 10:15 AM</p>
           </div>
           <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Checked Out</span>
         </article>
         <article class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
           <div>
-            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Jaya More</h3>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Staff Delta</h3>
             <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Guest · Yesterday, 06:40 PM</p>
           </div>
           <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Checked Out</span>
@@ -219,7 +219,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         society = society || localStorage.getItem('nivasmitra_society');
         role = role || localStorage.getItem('nivasmitra_role');
       } catch (e) {}
-      society = society || 'sara-kasturi';
+      society = society || 'demo-heights';
       role = role || 'resident';
       var q = '?society=' + encodeURIComponent(society) + '&role=' + encodeURIComponent(role);
       document.getElementById('nav-home').setAttribute('href', '../owner-dashboard/OwnerDashboard.html' + q);

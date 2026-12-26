@@ -179,14 +179,14 @@ fun SocietyLogo(
     size: Dp = 56.dp,
     modifier: Modifier = Modifier
 ) {
-    val resId = if (societyId == "sara-kasturi") {
-        R.drawable.img_sara_kasturi_logo
+    val resId = if (societyId == "demo-heights") {
+        R.drawable.img_demo_heights_logo
     } else {
         R.drawable.img_nivasmitra_logo
     }
     Image(
         painter = painterResource(id = resId),
-        contentDescription = if (societyId == "sara-kasturi") "Sara Kasturi Residential Society logo" else "NivasMitra logo",
+        contentDescription = if (societyId == "demo-heights") "Demo Heights Society logo" else "NivasMitra logo",
         contentScale = ContentScale.Crop,
         modifier = modifier
             .size(size)

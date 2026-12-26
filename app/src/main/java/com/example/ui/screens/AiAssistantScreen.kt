@@ -65,8 +65,8 @@ import com.example.ui.theme.NivasPrimaryCta
 import com.example.ui.theme.NivasSurfaceContainerLow
 
 private val quickPrompts = listOf(
-    "A-203",
-    "MH12AB1234",
+    "Unit-203",
+    "DEMO-0001",
     "Who is on night shift?",
     "मराठी मध्ये नियम सांगा",
     "Pending bills summary"

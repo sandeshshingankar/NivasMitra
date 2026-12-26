@@ -93,10 +93,10 @@ private fun NivasMitraApp() {
     val credentialManager = remember { CredentialManager.create(context) }
 
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
-    var selectedSocietyId by remember { mutableStateOf("sara-kasturi") }
+    var selectedSocietyId by remember { mutableStateOf("demo-heights") }
     var pendingRole by remember { mutableStateOf(UserRole.RESIDENT) }
-    var pendingFlatNo by remember { mutableStateOf("A-101") }
-    var pendingDisplayName by remember { mutableStateOf("Sandesh Shingankar") }
+    var pendingFlatNo by remember { mutableStateOf("Unit-101") }
+    var pendingDisplayName by remember { mutableStateOf("Alex Sample") }
     var isSigningIn by remember { mutableStateOf(false) }
     var authError by remember { mutableStateOf<String?>(null) }
     var hasPlayedWelcomeIntro by remember { mutableStateOf(false) }
@@ -327,7 +327,7 @@ private fun AuthenticatedAppShell(
 
     val profile = (profileState as? UiState.Success)?.data
     val society = findSociety(selectedSocietyId)
-    val userFlatNo = profile?.flatNo?.ifBlank { "A-101" } ?: "A-101"
+    val userFlatNo = profile?.flatNo?.ifBlank { "Unit-101" } ?: "Unit-101"
 
     val visitors = (visitorsState as? UiState.Success)?.data.orEmpty()
     val bills = (billsState as? UiState.Success)?.data.orEmpty()

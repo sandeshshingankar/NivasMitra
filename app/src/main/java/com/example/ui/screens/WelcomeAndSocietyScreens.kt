@@ -354,7 +354,7 @@ fun FindSocietyScreen(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Try searching for Sara Kasturi, Green Valley, or Skylark.",
+                            text = "Try searching for Demo Heights, Green Valley, or Skylark.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -384,59 +384,34 @@ internal fun SocietyEmblemBadge(
     societyName: String,
     modifier: Modifier = Modifier
 ) {
-    when (societyId) {
-        "sara-kasturi" -> Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = Color.White,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
-            modifier = modifier
-                .size(48.dp)
-                .testTag("society_emblem_sara_kasturi")
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(3.dp)
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.img_sara_kasturi_emblem),
-                    contentDescription = "Sara Kasturi Residential Society logo",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
-        }
+    val (initials, bg, fg) = when (societyId) {
+        "demo-heights" -> Triple("DH", NivasPrimaryContainer, NivasPrimary)
+        "demo-green-valley" -> Triple("GV", NivasSuccessContainer, NivasOnSuccessContainer)
+        "demo-skylark" -> Triple("ST", NivasSurfaceContainerLow, NivasPrimary)
         else -> {
-            val (initials, bg, fg) = when (societyId) {
-                "demo-green-valley" -> Triple("GV", NivasSuccessContainer, NivasOnSuccessContainer)
-                "demo-skylark" -> Triple("ST", NivasPrimaryContainer, NivasPrimary)
-                else -> {
-                    val derived = societyName
-                        .split(" ")
-                        .filter { it.isNotBlank() }
-                        .take(2)
-                        .joinToString("") { it.first().uppercaseChar().toString() }
-                        .ifBlank { "SC" }
-                    Triple(derived, NivasSurfaceContainerLow, NivasPrimary)
-                }
-            }
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = bg,
-                border = BorderStroke(1.dp, fg.copy(alpha = 0.18f)),
-                modifier = modifier
-                    .size(48.dp)
-                    .testTag("society_initials_${societyId}")
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = initials,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = fg
-                    )
-                }
-            }
+            val derived = societyName
+                .split(" ")
+                .filter { it.isNotBlank() }
+                .take(2)
+                .joinToString("") { it.first().uppercaseChar().toString() }
+                .ifBlank { "SC" }
+            Triple(derived, NivasSurfaceContainerLow, NivasPrimary)
+        }
+    }
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = bg,
+        border = BorderStroke(1.dp, fg.copy(alpha = 0.18f)),
+        modifier = modifier
+            .size(48.dp)
+            .testTag("society_initials_${societyId}")
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = initials,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                color = fg
+            )
         }
     }
 }
