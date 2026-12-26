@@ -94,7 +94,7 @@ Use synthetic data during development. Production deployment requires security, 
 
 ## 📄 License
 
-Open-source licensing is being finalized. A LICENSE file will be added before the project's first public open-source release.
+NivasMitra is licensed under the [MIT License](LICENSE).
 
 ## 👨‍💻 Maintainer
 
